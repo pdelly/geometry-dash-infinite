@@ -8,64 +8,199 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:#fff;
+ margin:0;
+ background:radial-gradient(ellipse at top,#191919 0%,#080808 55%);
+ color:#fff;
  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
  min-height:100vh
 }
-header{text-align:center;padding:34px 12px 22px;border-bottom:1px solid #292929}
-h1{font-size:clamp(28px,5vw,43px);font-weight:850;letter-spacing:-1.5px;margin:0}
-header p{color:#888;font-size:12px;letter-spacing:2px;font-weight:650}
-nav{display:flex;justify-content:center;gap:9px;padding:20px 8px}
+header{
+ text-align:center;
+ padding:38px 12px 24px;
+ border-bottom:1px solid #292929
+}
+h1{
+ font-size:clamp(30px,5vw,45px);
+ font-weight:900;
+ letter-spacing:-1.8px;
+ margin:0
+}
+header p{
+ color:#999;
+ font-size:11px;
+ letter-spacing:2.5px;
+ font-weight:750;
+ margin:8px 0 13px
+}
+.small{
+ font-size:11px;
+ color:#999;
+ letter-spacing:2px;
+ font-weight:800
+}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ padding:22px 8px
+}
 button{
- background:#101010;color:white;border:1px solid #555;
- padding:12px 20px;font-weight:750;cursor:pointer;
- font-family:inherit;border-radius:9px;transition:.15s
+ background:#151515;
+ color:#eee;
+ border:1px solid #444;
+ padding:12px 21px;
+ font-weight:750;
+ cursor:pointer;
+ font-family:inherit;
+ border-radius:10px;
+ transition:background .18s,color .18s,transform .18s,border-color .18s
 }
-button:hover{background:white;color:black}
+button:hover{
+ background:#fff;
+ color:#080808;
+ border-color:#fff
+}
+button:active{transform:scale(.97)}
 button:disabled{opacity:.4;cursor:default}
-main{max-width:850px;margin:auto;padding:15px}
+.navButton.active{
+ background:#fff;
+ color:#080808;
+ border-color:#fff
+}
+main{
+ max-width:850px;
+ margin:auto;
+ padding:12px 15px 45px
+}
 .panel{
- background:#101010;border:1px solid #292929;
- padding:30px;margin-bottom:18px;text-align:center;border-radius:18px
+ background:linear-gradient(145deg,#171717,#101010);
+ border:1px solid #303030;
+ padding:32px;
+ margin-bottom:18px;
+ text-align:center;
+ border-radius:20px;
+ box-shadow:0 15px 45px #0008
 }
-.small{font-size:11px;color:#888;letter-spacing:2px;font-weight:750}
 #idDisplay{
- display:flex;justify-content:center;align-items:center;
- margin:25px auto;min-height:105px;width:min(100%,590px);
- padding:12px 8px;background:#050505;border:1px solid #444;
- border-radius:15px;overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin:27px auto;
+ min-height:112px;
+ width:min(100%,610px);
+ padding:12px 10px;
+ background:#050505;
+ border:1px solid #505050;
+ border-radius:17px;
+ overflow:hidden;
  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
- font-size:clamp(27px,8vw,67px);font-weight:850;
- letter-spacing:clamp(0px,1vw,5px);font-variant-numeric:tabular-nums
+ font-size:clamp(27px,8vw,69px);
+ font-weight:900;
+ letter-spacing:clamp(0px,1vw,5px);
+ font-variant-numeric:tabular-nums;
+ box-shadow:inset 0 3px 18px #000
 }
-.digit{height:1.25em;overflow:hidden;flex:1;min-width:0}
-.digitInner{display:block;will-change:transform}
-.digitInner span{display:block;height:1.25em;line-height:1.25em}
+.digit{
+ height:1.25em;
+ overflow:hidden;
+ flex:1;
+ min-width:0
+}
+.digitInner{
+ display:block;
+ will-change:transform
+}
+.digitInner span{
+ display:block;
+ height:1.25em;
+ line-height:1.25em
+}
 #rollButton{
- display:block;width:min(100%,300px);margin:18px auto 10px;
- padding:17px 30px;border:0;border-radius:12px;
- background:#fff;color:#080808;font-size:19px;font-weight:850;
+ display:block;
+ width:min(100%,330px);
+ min-height:64px;
+ margin:18px auto 12px;
+ padding:17px 30px;
+ border:0;
+ border-radius:14px;
+ background:#fff;
+ color:#080808;
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+ box-shadow:0 5px 20px #0008
+}
+#rollButton:hover{
+ background:#ddd;
+ transform:translateY(-2px)
+}
+#rollButton:active{transform:scale(.97)}
+#autoButton{
+ margin:5px;
+ min-width:155px;
+ background:#111;
+ border-color:#555
+}
+#autoButton.active{
+ background:white;
+ color:black;
+ border-color:white
+}
+#status{
+ color:#999;
+ font-size:12px;
+ margin-top:15px;
+ min-height:18px;
  letter-spacing:.5px
 }
-#rollButton:hover{background:#dcdcdc;transform:translateY(-2px)}
-#rollButton:active{transform:scale(.97)}
-#autoButton{margin:5px}
-#autoButton.active{background:white;color:black}
-#levelInfo{margin-top:27px;line-height:1.8;overflow-wrap:anywhere}
-#levelName{font-size:clamp(23px,5vw,34px);font-weight:850;letter-spacing:-.5px}
-#levelCreator{color:#aaa;font-size:13px}
-#rarity{
- display:inline-block;border:1px solid #aaa;padding:5px 15px;
- margin:10px;font-size:12px;font-weight:800;letter-spacing:2px;border-radius:6px
+#levelInfo{
+ margin-top:27px;
+ padding-top:23px;
+ border-top:1px solid #303030;
+ line-height:1.8;
+ overflow-wrap:anywhere
 }
-#levelDescription{color:#999;font-size:13px;white-space:pre-wrap}
-.collectionItem,.stat{border-bottom:1px solid #333;padding:14px;text-align:left}
-.collectionItem span{color:#999;font-size:12px}
+#levelName{
+ font-size:clamp(23px,5vw,35px);
+ font-weight:900;
+ letter-spacing:-.7px
+}
+#levelCreator{
+ color:#aaa;
+ font-size:13px
+}
+#rarity{
+ display:inline-block;
+ border:1px solid #aaa;
+ padding:5px 15px;
+ margin:10px;
+ font-size:12px;
+ font-weight:850;
+ letter-spacing:2px;
+ border-radius:7px
+}
+#levelDescription{
+ color:#999;
+ font-size:13px;
+ white-space:pre-wrap
+}
+.collectionItem,.stat{
+ border-bottom:1px solid #333;
+ padding:15px;
+ text-align:left
+}
+.collectionItem span{
+ color:#999;
+ font-size:12px
+}
 .hidden{display:none!important}
-#status{color:#888;font-size:12px;margin-top:14px;min-height:18px}
 @media(max-width:500px){
- main{padding:8px}.panel{padding:18px 12px}
- nav{gap:5px}nav button{padding:10px}
+ header{padding:30px 10px 20px}
+ main{padding:8px}
+ .panel{padding:22px 13px}
+ nav{gap:6px;padding:17px 5px}
+ nav button{padding:10px 13px;font-size:12px}
+ #idDisplay{min-height:82px;padding:8px 5px}
 }
 </style>
 </head>
@@ -77,9 +212,9 @@ main{max-width:850px;margin:auto;padding:15px}
 </header>
 
 <nav>
-<button onclick="showTab('roll')">ROLL</button>
-<button onclick="showTab('collection')">COLLECTION</button>
-<button onclick="showTab('stats')">STATS</button>
+<button class="navButton active" onclick="showTab('roll',this)">ROLL</button>
+<button class="navButton" onclick="showTab('collection',this)">COLLECTION</button>
+<button class="navButton" onclick="showTab('stats',this)">STATS</button>
 </nav>
 
 <main>
@@ -100,11 +235,17 @@ main{max-width:850px;margin:auto;padding:15px}
 </section>
 
 <section id="collectionTab" class="hidden">
-<div class="panel"><h2>COLLECTION</h2><div id="collectionList"></div></div>
+<div class="panel">
+<h2>COLLECTION</h2>
+<div id="collectionList"></div>
+</div>
 </section>
 
 <section id="statsTab" class="hidden">
-<div class="panel"><h2>STATS</h2><div id="statsList"></div></div>
+<div class="panel">
+<h2>STATS</h2>
+<div id="statsList"></div>
+</div>
 </section>
 </main>
 
@@ -217,20 +358,20 @@ async function animateID(target){
    const n=Math.floor(Math.random()*10);
    slot.style.transform=`translateY(-${n*1.25}em)`;
   });
- },90);
+ },75);
 
- await sleep(1800);
+ await sleep(1400);
 
  for(let i=0;i<digits.length;i++){
   const slot=slots[i];
   slot.dataset.locked="true";
-  slot.style.transition="transform .25s linear";
+  slot.style.transition="transform .2s linear";
   slot.style.transform=`translateY(-${digits[i]*1.25}em)`;
 
   document.getElementById("status").textContent=
    "REVEALING DIGIT "+(i+1)+" OF 9";
 
-  await sleep(1200);
+  await sleep(900);
  }
 
  clearInterval(spin);
@@ -321,10 +462,15 @@ function saveLevel(level){
  localStorage.setItem("gdi_collection",JSON.stringify(collection));
 }
 
-function showTab(tab){
+function showTab(tab,button){
  document.getElementById("rollTab").classList.toggle("hidden",tab!=="roll");
  document.getElementById("collectionTab").classList.toggle("hidden",tab!=="collection");
  document.getElementById("statsTab").classList.toggle("hidden",tab!=="stats");
+
+ document.querySelectorAll(".navButton").forEach(item=>{
+  item.classList.remove("active");
+ });
+ if(button)button.classList.add("active");
 
  if(tab==="collection")renderCollection();
  if(tab==="stats")renderStats();
