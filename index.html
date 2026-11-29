@@ -3,251 +3,417 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RNG Infinite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Dash Infinite</title>
 <style>
+:root{
+ --bg:#101014;--panel:#19191f;--panel2:#22222a;
+ --line:#303039;--muted:#92929f;--text:#f5f5f7;
+ --accent:#b8f36b;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#101116;color:#f4f4f7;
- font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;display:flex;justify-content:center;
- padding:35px 16px;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,system-ui,Arial,sans-serif;
+ min-height:100vh;
 }
-.app{width:100%;max-width:620px}
-header{text-align:center;margin-bottom:28px}
-h1{font-size:34px;letter-spacing:2px;margin:0 0 8px}
-.subtitle{color:#888;font-size:13px}
-.panel{
- background:#191a22;border:1px solid #30313c;
- border-radius:15px;padding:24px;margin-bottom:15px;
+button{font:inherit;cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:42px;height:42px;border-radius:12px;
+ display:grid;place-items:center;background:var(--accent);
+ color:#151515;font-size:23px;font-weight:1000;
 }
-.label{font-size:11px;color:#9294a3;letter-spacing:2px}
+.brand h1{font-size:20px;margin:0;letter-spacing:-.6px}
+.brand small{color:var(--muted);font-size:11px}
+.header-pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
+nav{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:24px}
+nav button{background:transparent;border:0;color:var(--muted);padding:10px 15px;border-radius:9px;font-weight:700}
+nav button.active{background:var(--panel2);color:var(--text)}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(135deg,#202027,#17171d);
+ border:1px solid var(--line);border-radius:20px;
+ padding:30px;text-align:center;position:relative;overflow:hidden;
+}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}
+.hero h2{font-size:25px;margin:12px 0 5px}
+.hero p{color:var(--muted);font-size:13px;margin:0}
+.number-wrap{
+ margin:35px auto 15px;max-width:720px;
+ background:#111116;border:1px solid #34343e;
+ border-radius:16px;padding:22px 10px;
+ box-shadow:inset 0 0 35px #0008;
+}
 #number{
- font-size:clamp(42px,11vw,76px);font-weight:800;
- text-align:center;margin:24px 0 10px;
- font-variant-numeric:tabular-nums;
- letter-spacing:2px;overflow-wrap:anywhere;
+ font-size:clamp(42px,10vw,86px);font-weight:950;
+ letter-spacing:-3px;font-variant-numeric:tabular-nums;
+ line-height:1.1;overflow-wrap:anywhere;
 }
-.status{text-align:center;color:#a3a4b1;font-size:13px;min-height:20px}
-button,select{
- background:#292b36;color:white;border:1px solid #414351;
- border-radius:9px;padding:13px 17px;font-size:14px;
- cursor:pointer;
+#status{font-size:12px;color:var(--muted);min-height:20px;margin-top:12px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary{
+ background:var(--accent);color:#171717;border:0;
+ border-radius:11px;padding:14px 28px;font-weight:900;
+ min-width:190px;
 }
-button:hover{background:#383b49}
+.primary:hover{filter:brightness(1.08)}
+.secondary{
+ background:#292931;color:var(--text);border:1px solid #41414b;
+ border-radius:11px;padding:13px 19px;font-weight:750;
+}
+.secondary:hover{background:#35353e}
 button:disabled{opacity:.5;cursor:wait}
-#generate{width:100%;background:#e8e8ed;color:#15151a;
- font-weight:800;border:0;margin-top:20px}
-#generate:hover{background:white}
-.controls{display:flex;gap:10px;align-items:center;margin-top:13px}
-.controls button{flex:1}
-.controls select{width:125px}
-.level{display:none}
-.level h2{font-size:25px;margin:10px 0}
-.level p{margin:8px 0;color:#c2c3ce}
-.idline{color:#999;font-size:13px}
-.pill{
- display:inline-block;background:#303340;border-radius:20px;
- padding:6px 11px;font-size:12px;margin-top:8px
+.settings{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:17px;color:var(--muted);font-size:12px}
+select{background:#25252d;color:white;border:1px solid #41414b;border-radius:8px;padding:8px}
+.result{
+ margin-top:18px;background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:22px;display:none;text-align:left;
 }
-.footer{text-align:center;color:#686a76;font-size:11px;margin-top:22px}
+.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.result h3{font-size:24px;margin:10px 0 4px}
+.result .creator{color:var(--muted);font-size:13px}
+.rarity{
+ display:inline-block;padding:7px 11px;border-radius:30px;
+ background:#303039;font-size:11px;font-weight:900;
+ letter-spacing:.5px;
+}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.info{background:#22222a;border-radius:10px;padding:12px}
+.info small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:6px}
+.info strong{font-size:14px;overflow-wrap:anywhere}
+.section-title{font-size:17px;margin:0 0 15px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:27px;margin-top:7px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:15px}
+.collection-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.collection-item{background:#24242c;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.collection-item strong{display:block;overflow-wrap:anywhere}
+.collection-item small{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:35px 10px}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.badge{background:#24242c;border:1px solid var(--line);border-radius:10px;padding:12px}
+.badge strong{display:block;font-size:13px}
+.badge small{color:var(--muted);font-size:11px}
+.badge.locked{opacity:.4}
+footer{text-align:center;color:#686873;font-size:11px;margin-top:35px}
+@media(max-width:600px){
+ .app{padding:20px 13px 40px}
+ .hero{padding:23px 14px}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .collection-list,.badges{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:1fr 1fr}
+ header{align-items:flex-start}
+}
 </style>
 </head>
 <body>
 <div class="app">
- <header>
-  <h1>RNG INFINITE</h1>
-  <div class="subtitle">THE GEOMETRY DASH LEVEL ID ROLLER</div>
- </header>
+<header>
+ <div class="brand">
+  <div class="logo">∞</div>
+  <div><h1>GEOMETRY DASH INFINITE</h1><small>THE LEVEL ID COLLECTION GAME</small></div>
+ </div>
+ <div class="header-pill">ID RANGE · 1—150M</div>
+</header>
 
- <section class="panel">
-  <div class="label">ROLLING LEVEL ID</div>
-  <div id="number">000000000</div>
-  <div class="status" id="status">Ready to roll</div>
-  <button id="generate">GENERATE</button>
-  <div class="controls">
-   <button id="auto">AUTO-ROLL: OFF</button>
-   <select id="delay" aria-label="Auto-roll delay">
+<nav>
+ <button class="active" data-page="roll">🎲 Roll</button>
+ <button data-page="collection">▦ Collection</button>
+ <button data-page="stats">◈ Stats</button>
+</nav>
+
+<main>
+<section class="page active" id="roll">
+ <div class="hero">
+  <div class="eyebrow">GEOMETRY DASH · RANDOM LEVEL GENERATOR</div>
+  <h2>How rare will your next level be?</h2>
+  <p>Roll a random level ID and discover what you find.</p>
+  <div class="number-wrap">
+   <div id="number">000000000</div>
+   <div id="status">Ready when you are.</div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="generate">ROLL ID</button>
+   <button class="secondary" id="auto">AUTO-ROLL: OFF</button>
+  </div>
+  <div class="settings">
+   <label for="delay">Auto-roll delay</label>
+   <select id="delay">
     <option value="1500">1.5 seconds</option>
     <option value="3000" selected>3 seconds</option>
     <option value="5000">5 seconds</option>
     <option value="8000">8 seconds</option>
    </select>
   </div>
- </section>
+ </div>
 
- <section class="panel level" id="level">
-  <div class="label">LEVEL FOUND</div>
-  <h2 id="levelName">Level name</h2>
-  <p id="creator">Creator: —</p>
-  <p id="difficulty">Difficulty: —</p>
-  <div class="idline">LEVEL ID: <span id="levelId">—</span></div>
-  <span class="pill" id="levelTag">Geometry Dash</span>
- </section>
+ <div class="result" id="result">
+  <div class="result-top">
+   <span class="eyebrow">LEVEL DISCOVERED</span>
+   <span class="rarity" id="rarity">COMMON</span>
+  </div>
+  <h3 id="levelName">Level name</h3>
+  <div class="creator" id="creator">By creator</div>
+  <div class="result-grid">
+   <div class="info"><small>LEVEL ID</small><strong id="levelId">—</strong></div>
+   <div class="info"><small>DIFFICULTY</small><strong id="difficulty">—</strong></div>
+   <div class="info"><small>CREATOR</small><strong id="author">—</strong></div>
+   <div class="info"><small>RARITY</small><strong id="rarityDetail">Common</strong></div>
+  </div>
+  <div class="actions">
+   <button class="secondary" id="save">＋ SAVE TO COLLECTION</button>
+  </div>
+ </div>
+</section>
 
- <div class="footer">RANDOM ID RANGE: 1 – 150,000,000</div>
+<section class="page" id="collection">
+ <div class="card">
+  <h2 class="section-title">Your Collection</h2>
+  <div id="collectionList" class="collection-list">
+   <div class="empty">You haven't collected any levels yet. Start rolling!</div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="stats">
+ <div class="stats-grid">
+  <div class="stat"><small>TOTAL ROLLS</small><strong id="totalRolls">0</strong></div>
+  <div class="stat"><small>LEVELS FOUND</small><strong id="foundCount">0</strong></div>
+  <div class="stat"><small>COLLECTED</small><strong id="collectedCount">0</strong></div>
+ </div>
+ <div class="card">
+  <h2 class="section-title">Rarity Badges</h2>
+  <div id="badges" class="badges"></div>
+ </div>
+</section>
+</main>
+<footer>GEOMETRY DASH INFINITE · RANDOM ID RANGE 1–150,000,000</footer>
 </div>
 
 <script>
-const MAX_ID = 150000000;
-const API = "https://gdbrowser.com/api/level/";
+const MAX_ID=150000000;
+const API="https://gdbrowser.com/api/level/";
+const $=id=>document.getElementById(id);
 
-const numberEl = document.getElementById("number");
-const statusEl = document.getElementById("status");
-const generateBtn = document.getElementById("generate");
-const autoBtn = document.getElementById("auto");
-const delaySelect = document.getElementById("delay");
-const levelPanel = document.getElementById("level");
+let busy=false,auto=false,timer=null,currentLevel=null;
+let totalRolls=0,foundCount=0;
+let collection=[];
+let discovered=new Set();
 
-let busy = false;
-let autoRolling = false;
-let autoTimer = null;
-let rollToken = 0;
+const tiers=[
+ ["Common","Base level discovery"],
+ ["Rare","Level has a difficulty face"],
+ ["Epic","More than 100 plays"],
+ ["Anomaly","More than 10,000 plays"],
+ ["Mythic","Star-rated level"],
+ ["Celestial","Featured level"],
+ ["Divine","Demon level"],
+ ["Godlike","Extreme demon"],
+ ["Infinite","Previously featured in the Event tab"]
+];
 
-function randomId(){
- return Math.floor(Math.random() * MAX_ID) + 1;
+function loadSaved(){
+ try{
+  collection=JSON.parse(localStorage.getItem("gdi_collection")||"[]");
+  totalRolls=Number(localStorage.getItem("gdi_rolls")||0);
+  foundCount=Number(localStorage.getItem("gdi_found")||0);
+  discovered=new Set(JSON.parse(localStorage.getItem("gdi_badges")||"[]"));
+ }catch(e){}
 }
-
-function wait(ms){
- return new Promise(resolve => setTimeout(resolve, ms));
+function persist(){
+ localStorage.setItem("gdi_collection",JSON.stringify(collection));
+ localStorage.setItem("gdi_rolls",String(totalRolls));
+ localStorage.setItem("gdi_found",String(foundCount));
+ localStorage.setItem("gdi_badges",JSON.stringify([...discovered]));
 }
+function randomID(){return Math.floor(Math.random()*MAX_ID)+1}
+function delay(ms){return new Promise(r=>setTimeout(r,ms))}
+function format(n){return Number(n).toLocaleString("en-US")}
 
-function animateNumber(finalId, duration = 1500){
- return new Promise(resolve => {
-  const start = performance.now();
-
-  function frame(now){
-   const progress = Math.min((now - start) / duration, 1);
-   const eased = 1 - Math.pow(1 - progress, 4);
-   const current = Math.floor(randomId() * (1 - eased) + finalId * eased);
-   numberEl.textContent = current.toLocaleString("en-US");
-
-   if(progress < 1){
-    requestAnimationFrame(frame);
-   }else{
-    numberEl.textContent = finalId.toLocaleString("en-US");
-    resolve();
-   }
+function animateID(target){
+ return new Promise(resolve=>{
+  const start=performance.now(),duration=1450;
+  function tick(now){
+   const p=Math.min((now-start)/duration,1);
+   const eased=1-Math.pow(1-p,4);
+   const number=Math.floor(randomID()*(1-eased)+target*eased);
+   $("number").textContent=format(number);
+   if(p<1)requestAnimationFrame(tick);
+   else{$("number").textContent=format(target);resolve()}
   }
-  requestAnimationFrame(frame);
+  requestAnimationFrame(tick);
  });
 }
 
-function getDifficulty(level){
- const value = level.difficulty;
- if(typeof value === "string") return value;
- if(value && typeof value === "object"){
-  return value.name || value.difficulty || "Unknown";
- }
- if(level.demon === true) return "Demon";
- if(level.auto === true) return "Auto";
- return "Unknown";
+function getRarity(level){
+ let tier="Common";
+ const diff=String(level.difficulty||"").toLowerCase();
+ const plays=Number(level.plays||level.likes||0);
+ const stars=Number(level.stars||0);
+ if(level.face||level.difficultyFace)tier="Rare";
+ if(plays>100)tier="Epic";
+ if(plays>10000)tier="Anomaly";
+ if(stars>0)tier="Mythic";
+ if(level.featured)tier="Celestial";
+ if(level.demon||diff.includes("demon"))tier="Divine";
+ if(level.extremeDemon||diff.includes("extreme demon"))tier="Godlike";
+ // Event-tab history is not reliably exposed by the public level endpoint.
+ // Never claim Infinite without verified event history.
+ return tier;
 }
 
-function showLevel(level, id){
- const name = level.name || "Unknown level";
- const creator = level.author || level.creator || "Unknown";
- const difficulty = getDifficulty(level);
-
- document.getElementById("levelName").textContent = name;
- document.getElementById("creator").textContent = "Creator: " + creator;
- document.getElementById("difficulty").textContent = "Difficulty: " + difficulty;
- document.getElementById("levelId").textContent = id;
- document.getElementById("levelTag").textContent = "REAL GD LEVEL";
- levelPanel.style.display = "block";
-}
-
-async function lookupLevel(id){
- const response = await fetch(API + id, {
-  method:"GET",
-  headers:{"Accept":"application/json"}
- });
-
- if(!response.ok) return null;
-
- const data = await response.json();
- if(!data || data.error || !data.name) return null;
-
+async function lookup(id){
+ const response=await fetch(API+id,{headers:{Accept:"application/json"}});
+ if(!response.ok)throw new Error("API request failed: "+response.status);
+ const data=await response.json();
+ if(!data||data.error||!data.name)return null;
  return data;
 }
 
+function showLevel(level,id){
+ currentLevel={...level,id,rarity:getRarity(level)};
+ $("levelName").textContent=level.name||"Unknown level";
+ $("creator").textContent="By "+(level.author||"Unknown creator");
+ $("author").textContent=level.author||"Unknown";
+ $("difficulty").textContent=level.difficulty||"Unknown";
+ $("levelId").textContent=format(id);
+ $("rarity").textContent=currentLevel.rarity.toUpperCase();
+ $("rarityDetail").textContent=currentLevel.rarity;
+ $("result").style.display="block";
+ discovered.add(currentLevel.rarity);
+ foundCount++;
+ persist();
+ renderStats();
+ $("save").textContent=collection.some(x=>String(x.id)===String(id))?"✓ SAVED":"＋ SAVE TO COLLECTION";
+}
+
 async function roll(){
- if(busy) return;
- busy = true;
- const thisRoll = ++rollToken;
-
- generateBtn.disabled = true;
- statusEl.textContent = "Rolling ID...";
- levelPanel.style.display = "none";
-
+ if(busy)return;
+ busy=true;
+ $("generate").disabled=true;
+ $("result").style.display="none";
+ $("status").textContent="Rolling...";
  try{
-  // Try several random IDs until a real level is found.
-  for(let attempt = 0; attempt < 15; attempt++){
-   if(thisRoll !== rollToken) return;
-
-   const id = randomId();
-   await animateNumber(id, 1100);
-
-   statusEl.textContent = "Checking ID " + id.toLocaleString("en-US") + "...";
-
-   const level = await lookupLevel(id);
-
-   if(thisRoll !== rollToken) return;
-
+  // Randomly sample IDs and check each with the real level endpoint.
+  // This is sampling, not a complete downloaded database of all IDs.
+  for(let attempt=0;attempt<20;attempt++){
+   const id=randomID();
+   await animateID(id);
+   $("status").textContent="Checking ID "+format(id)+"...";
+   const level=await lookup(id);
    if(level){
-    showLevel(level, id);
-    statusEl.textContent = "Level found!";
+    showLevel(level,id);
+    $("status").textContent="Level discovered!";
     return;
    }
-
-   statusEl.textContent = "No level at that ID. Trying another...";
-   await wait(250);
+   $("status").textContent="No level at that ID. Rolling again...";
+   await delay(250);
   }
-
-  statusEl.textContent = "No level found after 15 tries. Roll again!";
+  $("status").textContent="No level found this time. Try another roll!";
  }catch(error){
   console.error(error);
-  statusEl.textContent =
-   "Couldn't connect to GDBrowser. The live lookup needs a working API connection.";
+  $("status").textContent="Couldn't connect to GDBrowser. Live lookup is unavailable.";
  }finally{
-  busy = false;
-  generateBtn.disabled = false;
+  totalRolls++;
+  persist();
+  renderStats();
+  busy=false;
+  $("generate").disabled=false;
  }
 }
 
 function stopAuto(){
- autoRolling = false;
- autoBtn.textContent = "AUTO-ROLL: OFF";
- if(autoTimer) clearTimeout(autoTimer);
- autoTimer = null;
+ auto=false;
+ $("auto").textContent="AUTO-ROLL: OFF";
+ if(timer)clearTimeout(timer);
+ timer=null;
 }
-
 async function autoLoop(){
- if(!autoRolling) return;
+ if(!auto)return;
  await roll();
- if(autoRolling){
-  autoTimer = setTimeout(autoLoop, Number(delaySelect.value));
- }
+ if(auto)timer=setTimeout(autoLoop,Number($("delay").value));
 }
 
-generateBtn.addEventListener("click", roll);
-
-autoBtn.addEventListener("click", () => {
- if(autoRolling){
-  stopAuto();
- }else{
-  autoRolling = true;
-  autoBtn.textContent = "AUTO-ROLL: ON";
-  autoLoop();
- }
+$("generate").addEventListener("click",roll);
+$("auto").addEventListener("click",()=>{
+ if(auto)stopAuto();
+ else{auto=true;$("auto").textContent="AUTO-ROLL: ON";autoLoop()}
+});
+$("delay").addEventListener("change",()=>{
+ if(auto){clearTimeout(timer);timer=setTimeout(autoLoop,Number($("delay").value))}
 });
 
-delaySelect.addEventListener("change", () => {
- if(autoRolling){
-  if(autoTimer) clearTimeout(autoTimer);
-  autoTimer = setTimeout(autoLoop, Number(delaySelect.value));
+$("save").addEventListener("click",()=>{
+ if(!currentLevel)return;
+ if(collection.some(x=>String(x.id)===String(currentLevel.id))){
+  $("save").textContent="✓ ALREADY SAVED";return;
  }
+ collection.unshift({
+  id:currentLevel.id,
+  name:currentLevel.name,
+  author:currentLevel.author,
+  difficulty:currentLevel.difficulty,
+  rarity:currentLevel.rarity
+ });
+ persist();renderCollection();renderStats();
+ $("save").textContent="✓ SAVED";
 });
+
+function renderCollection(){
+ const root=$("collectionList");
+ if(!collection.length){
+  root.innerHTML='<div class="empty">You haven\\'t collected any levels yet. Start rolling!</div>';
+  return;
+ }
+ root.innerHTML="";
+ collection.forEach(level=>{
+  const item=document.createElement("div");
+  item.className="collection-item";
+  const name=document.createElement("strong");
+  name.textContent=level.name||"Unknown level";
+  const creator=document.createElement("small");
+  creator.textContent="By "+(level.author||"Unknown");
+  const details=document.createElement("small");
+  details.textContent="ID "+format(level.id)+" · "+(level.rarity||"Common");
+  item.append(name,creator,document.createElement("br"),details);
+  root.append(item);
+ });
+}
+function renderStats(){
+ $("totalRolls").textContent=format(totalRolls);
+ $("foundCount").textContent=format(foundCount);
+ $("collectedCount").textContent=format(collection.length);
+ const root=$("badges");root.innerHTML="";
+ tiers.forEach(([name,description])=>{
+  const item=document.createElement("div");
+  item.className="badge"+(discovered.has(name)?"":" locked");
+  const strong=document.createElement("strong");
+  strong.textContent=(discovered.has(name)?"✦ ":"🔒 ")+name;
+  const small=document.createElement("small");
+  small.textContent=description;
+  item.append(strong,small);root.append(item);
+ });
+}
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.page).classList.add("active");
+  if(button.dataset.page==="collection")renderCollection();
+  if(button.dataset.page==="stats")renderStats();
+ });
+});
+
+loadSaved();
+renderCollection();
+renderStats();
 </script>
 </body>
 </html>
