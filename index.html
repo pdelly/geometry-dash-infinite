@@ -4,225 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Geometry Dash Infinite</title>
-
+<title>RNG Infinite</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #000;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  text-align: center;
-  padding: 28px 10px;
-  border-bottom: 1px solid #333;
-}
-
-h1 {
-  font-size: clamp(24px, 5vw, 38px);
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin: 0;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px;
-}
-
-button {
-  background: #000;
-  color: white;
-  border: 1px solid white;
-  padding: 12px 22px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .15s;
-}
-
-button:hover {
-  background: white;
-  color: black;
-}
-
-button:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
-}
-
-.panel {
-  border: 1px solid #333;
-  padding: 25px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-#idDisplay {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 2px;
-  font-size: clamp(20px, 7.5vw, 68px);
-  font-weight: 900;
-  font-family: monospace;
-  margin: 30px 0;
-  min-height: 100px;
-}
-
-.digit {
-  display: inline-block;
-  min-width: .58em;
-  height: 1.25em;
-  overflow: hidden;
-  border: 1px solid #333;
-  background: #080808;
-  position: relative;
-}
-
-.digitInner {
-  display: block;
-  will-change: transform;
-}
-
-.digitInner span {
-  display: block;
-  height: 1.25em;
-  line-height: 1.25em;
-}
-
-.comma {
-  border: none;
-  min-width: auto;
-  background: transparent;
-}
-
-#levelInfo {
-  margin-top: 25px;
-  line-height: 1.8;
-}
-
-#levelName {
-  font-size: 25px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-#rarity {
-  display: inline-block;
-  padding: 6px 14px;
-  margin-top: 10px;
-  font-weight: bold;
-  border: 1px solid white;
-}
-
-#rollButton {
-  font-size: 20px;
-  padding: 18px 45px;
-  margin: 10px;
-}
-
-#collectionList {
-  text-align: left;
-}
-
-.collectionItem {
-  border-bottom: 1px solid #333;
-  padding: 12px;
-}
-
-.stat {
-  padding: 15px;
-  border-bottom: 1px solid #333;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.small {
-  color: #aaa;
-  font-size: 12px;
-}
-
-#autoButton.active {
-  background: white;
-  color: black;
-}
-
-@media (max-width: 500px) {
-  main { padding: 10px; }
-  .panel { padding: 15px; }
-  nav { gap: 5px; padding: 10px; }
-  nav button { padding: 10px; }
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:30px 12px 20px;border-bottom:1px solid #292929}
+h1{font-size:clamp(25px,5vw,42px);font-weight:900;letter-spacing:3px;margin:0}
+header p{color:#888;font-size:12px;letter-spacing:3px}
+nav{display:flex;justify-content:center;gap:9px;padding:20px 8px}
+button{background:#101010;color:#fff;border:1px solid #555;padding:12px 20px;font-weight:bold;cursor:pointer;transition:.15s}
+button:hover{background:#fff;color:#000}
+button:disabled{opacity:.4;cursor:default}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{background:#101010;border:1px solid #333;padding:25px;margin-bottom:18px;text-align:center}
+.small{font-size:11px;color:#888;letter-spacing:2px}
+#idDisplay{display:flex;justify-content:center;align-items:center;gap:3px;margin:30px 0;min-height:90px;font-family:monospace;font-size:clamp(19px,7vw,65px);font-weight:900}
+.digit{height:1.25em;min-width:.57em;overflow:hidden;background:#050505;border:1px solid #444}
+.digitInner{display:block;will-change:transform}
+.digitInner span{display:block;height:1.25em;line-height:1.25em}
+.comma{border:0;background:transparent;min-width:auto}
+#rollButton{font-size:20px;padding:17px 45px;margin:8px}
+#autoButton.active{background:#fff;color:#000}
+#levelInfo{margin-top:25px;line-height:1.8;overflow-wrap:anywhere}
+#levelName{font-size:clamp(22px,5vw,32px);font-weight:900}
+#levelCreator{color:#aaa}
+#rarity{display:inline-block;border:1px solid #aaa;padding:5px 15px;margin:10px;font-size:13px;font-weight:bold;letter-spacing:2px}
+#levelDescription{color:#999;font-size:13px;white-space:pre-wrap}
+.collectionItem,.stat{border-bottom:1px solid #333;padding:14px;text-align:left}
+.collectionItem strong{font-size:16px}
+.collectionItem span{color:#999;font-size:12px}
+.hidden{display:none!important}
+#status{color:#888;font-size:12px;margin-top:14px}
+@media(max-width:500px){
+ main{padding:8px}.panel{padding:15px}
+ nav{gap:5px}nav button{padding:10px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>GEOMETRY DASH INFINITE</h1>
-  <div class="small">1 — 150,000,000</div>
+<h1>RNG INFINITE</h1>
+<p>GEOMETRY DASH LEVEL RNG</p>
+<div class="small">LEVEL IDS 1 — 150,000,000</div>
 </header>
 
 <nav>
-  <button onclick="showTab('roll')">ROLL</button>
-  <button onclick="showTab('collection')">COLLECTION</button>
-  <button onclick="showTab('stats')">STATS</button>
+<button onclick="showTab('roll')">ROLL</button>
+<button onclick="showTab('collection')">COLLECTION</button>
+<button onclick="showTab('stats')">STATS</button>
 </nav>
 
 <main>
-
 <section id="rollTab">
-  <div class="panel">
-    <div class="small">RANDOM LEVEL ID</div>
-
-    <div id="idDisplay"></div>
-
-    <button id="rollButton" onclick="roll()">ROLL ID</button>
-    <button id="autoButton" onclick="toggleAuto()">AUTO ROLL: OFF</button>
-
-    <div id="levelInfo">
-      <div id="levelName">READY</div>
-      <div id="levelCreator"></div>
-      <div id="rarity"></div>
-      <div id="levelDescription"></div>
-    </div>
-  </div>
+<div class="panel">
+<div class="small">RANDOM LEVEL ID</div>
+<div id="idDisplay"></div>
+<button id="rollButton" onclick="roll()">ROLL ID</button>
+<button id="autoButton" onclick="toggleAuto()">AUTO ROLL: OFF</button>
+<div id="status">READY</div>
+<div id="levelInfo">
+<div id="levelName">READY</div>
+<div id="levelCreator"></div>
+<div id="rarity"></div>
+<div id="levelDescription"></div>
+</div>
+</div>
 </section>
 
 <section id="collectionTab" class="hidden">
-  <div class="panel">
-    <h2>COLLECTION</h2>
-    <div id="collectionList"></div>
-  </div>
+<div class="panel">
+<h2>COLLECTION</h2>
+<div id="collectionList"></div>
+</div>
 </section>
 
 <section id="statsTab" class="hidden">
-  <div class="panel">
-    <h2>STATS</h2>
-    <div id="statsList"></div>
-  </div>
+<div class="panel">
+<h2>STATS</h2>
+<div id="statsList"></div>
+</div>
 </section>
-
 </main>
 
 <script>
-const API = "https://gdbrowser.com/api/level/";
+const API = "https://gd-infinite-api.paulsscratchacount.workers.dev/";
 const MAX_ID = 150000000;
 
 let rolling = false;
@@ -231,7 +97,7 @@ let autoTimer = null;
 
 let totalRolls = Number(localStorage.getItem("gdi_rolls") || 0);
 
-let collection;
+let collection = [];
 try {
   collection = JSON.parse(localStorage.getItem("gdi_collection") || "[]");
   if (!Array.isArray(collection)) collection = [];
@@ -239,33 +105,31 @@ try {
   collection = [];
 }
 
-function randomID() {
-  return Math.floor(Math.random() * MAX_ID) + 1;
+function randomID(){
+  return Math.floor(Math.random()*MAX_ID)+1;
 }
 
-function buildDigits(value) {
-  const text = String(value).padStart(9, "0");
-  const display = document.getElementById("idDisplay");
+function buildDigits(value){
+  const display=document.getElementById("idDisplay");
+  display.innerHTML="";
+  const text=String(value).padStart(9,"0");
 
-  display.innerHTML = "";
-
-  for (let i = 0; i < text.length; i++) {
-    if (i === 3 || i === 6) {
-      const comma = document.createElement("div");
-      comma.className = "digit comma";
-      comma.textContent = ",";
+  for(let i=0;i<text.length;i++){
+    if(i===3||i===6){
+      const comma=document.createElement("div");
+      comma.className="digit comma";
+      comma.textContent=",";
       display.appendChild(comma);
     }
 
-    const digit = document.createElement("div");
-    digit.className = "digit";
+    const digit=document.createElement("div");
+    digit.className="digit";
+    const inner=document.createElement("div");
+    inner.className="digitInner";
 
-    const inner = document.createElement("div");
-    inner.className = "digitInner";
-
-    for (let n = 0; n < 10; n++) {
-      const span = document.createElement("span");
-      span.textContent = n;
+    for(let n=0;n<10;n++){
+      const span=document.createElement("span");
+      span.textContent=n;
       inner.appendChild(span);
     }
 
@@ -274,254 +138,238 @@ function buildDigits(value) {
   }
 }
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+function sleep(ms){
+  return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-async function animateID(target) {
-  const digits = String(target).padStart(9, "0").split("").map(Number);
-  const slots = [...document.querySelectorAll(".digitInner")];
+async function animateID(target){
+  const digits=String(target).padStart(9,"0").split("").map(Number);
+  const slots=[...document.querySelectorAll(".digitInner")];
 
-  slots.forEach(slot => {
-    slot.dataset.locked = "false";
-    slot.style.transition = "none";
-    slot.style.transform = "translateY(0)";
+  slots.forEach(slot=>{
+    slot.dataset.locked="false";
+    slot.style.transition="none";
+    slot.style.transform="translateY(0)";
   });
 
-  // All digits spin simultaneously.
-  const spin = setInterval(() => {
-    slots.forEach(slot => {
-      if (slot.dataset.locked === "true") return;
-
-      const randomDigit = Math.floor(Math.random() * 10);
-      slot.style.transform = `translateY(-${randomDigit * 1.25}em)`;
+  const spin=setInterval(()=>{
+    slots.forEach(slot=>{
+      if(slot.dataset.locked==="true")return;
+      const n=Math.floor(Math.random()*10);
+      slot.style.transform=`translateY(-${n*1.25}em)`;
     });
-  }, 55);
+  },55);
 
   await sleep(1100);
 
-  // Lock digits one at a time, from left to right.
-  for (let i = 0; i < digits.length; i++) {
-    const slot = slots[i];
-
-    slot.dataset.locked = "true";
-    slot.style.transition = "transform .25s ease-out";
-    slot.style.transform = `translateY(-${digits[i] * 1.25}em)`;
-
+  for(let i=0;i<digits.length;i++){
+    const slot=slots[i];
+    slot.dataset.locked="true";
+    slot.style.transition="transform .25s ease-out";
+    slot.style.transform=`translateY(-${digits[i]*1.25}em)`;
     await sleep(125);
   }
 
   clearInterval(spin);
 }
 
-function showTab(tab) {
-  document.getElementById("rollTab").classList.toggle("hidden", tab !== "roll");
-  document.getElementById("collectionTab").classList.toggle("hidden", tab !== "collection");
-  document.getElementById("statsTab").classList.toggle("hidden", tab !== "stats");
+/* Parse the official Geometry Dash server's key:value response. */
+function parseLevel(raw,id){
+  if(typeof raw!=="string"||!raw||raw==="-1")return null;
 
-  if (tab === "collection") renderCollection();
-  if (tab === "stats") renderStats();
-}
+  const fields={};
+  const parts=raw.split(":");
 
-/* LIVE GDBROWSER CONNECTION */
-async function lookup(id) {
-  const targetURL = API + id;
-  const proxyURL =
-    "https://api.allorigins.win/raw?url=" +
-    encodeURIComponent(targetURL);
-
-  // Try direct API first.
-  try {
-    const response = await fetch(targetURL);
-
-    if (!response.ok) {
-      throw new Error("Direct API HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if (data && data.name) return data;
-    return null;
-  } catch (directError) {
-    console.log("Direct GDBrowser failed, trying proxy...", directError);
+  for(let i=0;i+1<parts.length;i+=2){
+    fields[parts[i]]=parts[i+1];
   }
 
-  // CORS proxy fallback.
-  try {
-    const response = await fetch(proxyURL);
+  const name=fields["2"];
+  if(!name)return null;
 
-    if (!response.ok) {
-      throw new Error("Proxy HTTP " + response.status);
-    }
+  const stars=Number(fields["17"]||0);
+  const demon=fields["14"]==="1";
+  const featured=Number(fields["18"]||0)>0;
+  const epic=Number(fields["42"]||0)>0;
 
-    const data = await response.json();
+  return {
+    id:id,
+    name:name,
+    description:decodeDescription(fields["3"]||""),
+    creatorID:fields["6"]||"Unknown",
+    stars:stars,
+    demon:demon,
+    featured:featured,
+    epic:epic,
+    downloads:fields["10"]||"Unknown",
+    likes:fields["13"]||"Unknown",
+    difficulty:fields["9"]||"Unknown"
+  };
+}
 
-    if (data && data.name) return data;
-    return null;
-  } catch (proxyError) {
-    console.error("Both GDBrowser connections failed:", proxyError);
-    throw new Error("CONNECTION FAILED");
+function decodeDescription(value){
+  try{
+    return decodeURIComponent(value.replace(/-/g,"%"));
+  }catch{
+    return value;
   }
 }
 
-function getRarity(level) {
-  if (!level) return "COMMON";
+async function lookup(id){
+  const response=await fetch(API+"?id="+encodeURIComponent(id));
 
-  const diff = String(level.difficulty || "").toLowerCase();
-  const likes = Number(level.likes || 0);
+  if(!response.ok){
+    throw new Error("WORKER ERROR "+response.status);
+  }
 
-  if (level.extremeDemon || diff.includes("extreme demon")) return "GODLIKE";
-  if (level.demon || diff.includes("demon")) return "DIVINE";
-  if (level.featured) return "CELESTIAL";
-  if (Number(level.stars) > 0) return "MYTHIC";
-  if (likes > 10000) return "ANOMALY";
-  if (likes > 100) return "EPIC";
-  if (level.difficultyFace) return "RARE";
+  const result=await response.json();
 
+  if(result.error){
+    throw new Error(result.error);
+  }
+
+  return parseLevel(result.response,id);
+}
+
+function getRarity(level){
+  if(level.demon)return "DIVINE";
+  if(level.featured)return "CELESTIAL";
+  if(level.stars>0)return "MYTHIC";
+  if(level.epic)return "EPIC";
   return "COMMON";
 }
 
-async function roll() {
-  if (rolling) return;
+async function roll(){
+  if(rolling)return;
+  rolling=true;
 
-  rolling = true;
+  const button=document.getElementById("rollButton");
+  const name=document.getElementById("levelName");
+  const creator=document.getElementById("levelCreator");
+  const rarity=document.getElementById("rarity");
+  const description=document.getElementById("levelDescription");
+  const status=document.getElementById("status");
 
-  const button = document.getElementById("rollButton");
-  button.disabled = true;
+  button.disabled=true;
+  name.textContent="ROLLING...";
+  creator.textContent="";
+  rarity.textContent="";
+  description.textContent="";
+  status.textContent="SPINNING ID...";
 
-  const name = document.getElementById("levelName");
-  const creator = document.getElementById("levelCreator");
-  const rarity = document.getElementById("rarity");
-  const description = document.getElementById("levelDescription");
-
-  name.textContent = "ROLLING...";
-  creator.textContent = "";
-  rarity.textContent = "";
-  description.textContent = "";
-
-  const id = randomID();
-
+  const id=randomID();
   buildDigits(id);
   await animateID(id);
 
   totalRolls++;
-  localStorage.setItem("gdi_rolls", String(totalRolls));
+  localStorage.setItem("gdi_rolls",String(totalRolls));
+  status.textContent="SEARCHING OFFICIAL GEOMETRY DASH SERVER...";
 
-  try {
-    const level = await lookup(id);
+  try{
+    const level=await lookup(id);
 
-    if (level) {
-      name.textContent = level.name || "UNKNOWN LEVEL";
-      creator.textContent = "BY " + (level.author || "UNKNOWN");
-      rarity.textContent = getRarity(level);
+    if(!level){
+      name.textContent="NO LEVEL FOUND";
+      creator.textContent="ID: "+id;
+      rarity.textContent="UNFOUND";
+      status.textContent="THIS ID DID NOT RETURN A LEVEL";
+    }else{
+      name.textContent=level.name;
+      creator.textContent="CREATOR ACCOUNT ID: "+level.creatorID;
+      rarity.textContent=getRarity(level);
+      description.textContent=
+        "ID: "+level.id+
+        "\nSTARS: "+level.stars+
+        "\nDOWNLOADS: "+level.downloads+
+        "\nLIKES: "+level.likes;
 
-      description.textContent = level.stars
-        ? level.stars + " STARS"
-        : (level.difficulty || "UNRATED");
-
+      status.textContent="LEVEL FOUND";
       saveLevel(level);
-    } else {
-      name.textContent = "NO LEVEL FOUND";
-      creator.textContent = "ID: " + id;
-      rarity.textContent = "COMMON";
     }
-  } catch (error) {
-    name.textContent = "CONNECTION FAILED";
-    creator.textContent = "GDBrowser lookup unavailable";
-    rarity.textContent = "ID: " + id;
+  }catch(error){
+    name.textContent="CONNECTION ERROR";
+    creator.textContent=String(error.message||error);
+    rarity.textContent="";
+    status.textContent="LOOKUP FAILED";
   }
 
-  button.disabled = false;
-  rolling = false;
+  button.disabled=false;
+  rolling=false;
 }
 
-function saveLevel(level) {
-  if (collection.some(item => String(item.id) === String(level.id))) {
-    return;
-  }
+function saveLevel(level){
+  if(collection.some(item=>String(item.id)===String(level.id)))return;
 
   collection.unshift({
-    id: level.id,
-    name: level.name,
-    author: level.author || "UNKNOWN",
-    rarity: getRarity(level)
+    id:level.id,
+    name:level.name,
+    creatorID:level.creatorID,
+    rarity:getRarity(level)
   });
 
-  localStorage.setItem("gdi_collection", JSON.stringify(collection));
+  localStorage.setItem("gdi_collection",JSON.stringify(collection));
 }
 
-function renderCollection() {
-  const list = document.getElementById("collectionList");
+function showTab(tab){
+  document.getElementById("rollTab").classList.toggle("hidden",tab!=="roll");
+  document.getElementById("collectionTab").classList.toggle("hidden",tab!=="collection");
+  document.getElementById("statsTab").classList.toggle("hidden",tab!=="stats");
 
-  if (!collection.length) {
-    list.textContent = "NO LEVELS COLLECTED YET";
+  if(tab==="collection")renderCollection();
+  if(tab==="stats")renderStats();
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function renderCollection(){
+  const list=document.getElementById("collectionList");
+
+  if(!collection.length){
+    list.textContent="NO LEVELS COLLECTED YET";
     return;
   }
 
-  list.innerHTML = collection.map(item => `
+  list.innerHTML=collection.map(item=>`
     <div class="collectionItem">
       <strong>${escapeHTML(item.name)}</strong><br>
-      <span class="small">
-        ID: ${escapeHTML(item.id)} |
-        BY ${escapeHTML(item.author)} |
-        ${escapeHTML(item.rarity)}
-      </span>
+      <span>ID: ${escapeHTML(item.id)} |
+      CREATOR ID: ${escapeHTML(item.creatorID)} |
+      ${escapeHTML(item.rarity)}</span>
     </div>
   `).join("");
 }
 
-function renderStats() {
-  document.getElementById("statsList").innerHTML = `
+function renderStats(){
+  document.getElementById("statsList").innerHTML=`
     <div class="stat">TOTAL ROLLS: ${totalRolls}</div>
     <div class="stat">LEVELS COLLECTED: ${collection.length}</div>
     <div class="stat">UNIQUE LEVELS: ${collection.length}</div>
   `;
 }
 
-function escapeHTML(str) {
-  return String(str).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+function toggleAuto(){
+  auto=!auto;
+  const button=document.getElementById("autoButton");
+  button.textContent=auto?"AUTO ROLL: ON":"AUTO ROLL: OFF";
+  button.classList.toggle("active",auto);
+
+  if(auto)autoNext();
+  else clearTimeout(autoTimer);
 }
 
-function toggleAuto() {
-  auto = !auto;
-
-  const button = document.getElementById("autoButton");
-
-  button.textContent = auto
-    ? "AUTO ROLL: ON"
-    : "AUTO ROLL: OFF";
-
-  button.classList.toggle("active", auto);
-
-  if (auto) {
-    autoNext();
-  } else {
-    clearTimeout(autoTimer);
-  }
-}
-
-async function autoNext() {
-  if (!auto) return;
-
-  if (!rolling) {
-    await roll();
-  }
-
-  if (auto) {
-    autoTimer = setTimeout(autoNext, 1000);
-  }
+async function autoNext(){
+  if(!auto)return;
+  if(!rolling)await roll();
+  if(auto)autoTimer=setTimeout(autoNext,1000);
 }
 
 buildDigits("000000000");
 renderCollection();
 renderStats();
 </script>
-
 </body>
 </html>
