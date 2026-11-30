@@ -131,7 +131,6 @@ const officialLevels={
 "20":["Deadlocked",15],"21":["Fingerdash",12],"22":["Dash",12]
 };
 
-/* User's 17 EP rarity tiers. Common begins at 1,000 EP. */
 const TIER_RANGES=[
 ["GARBAGE",500,599],["JUNK",600,699],["TRASH",700,799],
 ["BASIC",800,999],["COMMON",1000,10000],["UNCOMMON",10001,24999],
@@ -162,67 +161,41 @@ function register(name,emoji,description,ep,condition){
 const BADGE_CATALOG=[];
 
 function buildCatalog(){
- // Exact RobTop level badges
  Object.entries(officialLevels).forEach(([id,data])=>{
   register("EXACT "+data[0].toUpperCase(),"👑","The exact ID of RobTop's "+data[0]+".",5000000,l=>l.id===id);
  });
  register("EXACT BLOODBATH","🩸","The exact online ID of Bloodbath.",10000000,l=>l.id==="10565740");
  register("EVENT LEVEL","🎟️","Confirmed official Geometry Dash event level.",250000000,l=>l.event===true);
 
- // Rating achievements
- register("RATED","⭐","This level has an official star rating.",1000000,l=>l.stars>0);
- register("FEATURED","✨","This level has been featured.",5000000,l=>l.featureScore>0);
- register("EPIC","💎","This level has an Epic rating.",15000000,l=>l.epicRating===1);
- register("LEGENDARY","🏆","This level has a Legendary rating.",40000000,l=>l.epicRating===2);
- register("MYTHIC","🌌","This level has a Mythic rating.",100000000,l=>l.epicRating===3);
- register("DEMON RATED","👹","This level has a Demon rating.",500000,l=>l.demon);
-
- // Exact star counts
- for(let n=1;n<=10;n++){
-  register(n+" STAR LEVEL","⭐","This level is rated exactly "+n+" stars.",n===1?100000:n*100000,l=>l.stars===n);
- }
- // Demon difficulty
- const demonNames=["HARD","EASY","MEDIUM","INSANE","EXTREME"];
- const demonValues=[0,3,4,5,6];
- const demonEP=[500000,100000,250000,1000000,3000000];
- demonNames.forEach((name,i)=>register(name+" DEMON","😈","Rated "+name.toLowerCase()+" Demon.",demonEP[i],l=>l.demon&&l.demonDifficulty===demonValues[i]));
-
- // Five core identity badges: every valid level earns these.
  register("LEVEL DISCOVERED","🔍","A real Geometry Dash level was found.",500,l=>!!l.name);
  register("ID REGISTERED","🆔","This level has a registered level ID.",500,l=>Number(l.id)>0);
  register("ID RANGE","📍","This ID falls inside GD INFINITE's range.",500,l=>Number(l.id)<=MAX_ID);
  register("NUMBER PROFILE","🔢","The level's unique number profile was recorded.",500,l=>l.id.length>0);
  register("DIGIT SUM","➕","The digits of this ID have been added together.",500,l=>digitSum(l.id)>=1);
 
- // ID length
  for(let n=1;n<=9;n++){
   register(n+" DIGIT ID","🔢","The ID contains exactly "+n+" digits.",n===9?500:2500,l=>l.id.length===n);
  }
- // Repeated digits
  const repeatNames=["PAIR","TRIPLE","QUAD","PENTA","HEXA","HEPTA","OCTA","NONA","DECA"];
  for(let n=2;n<=10;n++){
   register(repeatNames[n-2]+" MATCH","🔁","At least "+n+" copies of one digit.",n>=8?1000000:n>=6?100000:n>=4?25000:2000,
    l=>Object.values(countDigits(l.id)).some(v=>v>=n));
  }
- // Unique digit counts
  for(let n=1;n<=9;n++){
   register(n+" UNIQUE DIGITS","🧬","Exactly "+n+" different digits appear.",n>=8?5000000:n>=6?100000:n>=4?5000:1000,
    l=>new Set(l.id).size===n);
  }
- // First, last, and contained digits
  for(let d=0;d<=9;d++){
   register("STARTS WITH "+d,"➡️","The ID begins with "+d+".",500,l=>l.id[0]===String(d));
   register("ENDS WITH "+d,"🎯","The ID ends with "+d+".",500,l=>l.id.endsWith(String(d)));
   register("CONTAINS "+d,"🔎","The ID contains the digit "+d+".",500,l=>l.id.includes(String(d)));
  }
- // Zero patterns
  for(let n=1;n<=8;n++){
   register(n+" ZEROS","🕳️","The ID contains at least "+n+" zeros.",n>=6?1000000:n>=4?100000:n>=2?5000:750,
    l=>(countDigits(l.id)["0"]||0)>=n);
   register(n+" TRAILING ZEROS","⭕","The ID ends in at least "+n+" zeros.",n>=6?1000000:n>=4?100000:25000,
    l=>new RegExp("0{"+n+"}$").test(l.id));
  }
- // Mathematical ID properties
  const mathRules=[
  ["EVEN ID","⚖️","The ID is even.",1000,n=>n%2===0],
  ["ODD ID","🔢","The ID is odd.",1000,n=>n%2===1],
@@ -247,26 +220,22 @@ function buildCatalog(){
  ];
  mathRules.forEach(([name,emoji,desc,ep,fn])=>register(name,emoji,desc,ep,l=>fn(Number(l.id))));
 
- // Repeated specific digits
  for(let d=0;d<=9;d++){
   for(let n=2;n<=4;n++){
    register("DIGIT "+d+" × "+n,"🔣","The ID contains at least "+n+" copies of "+d+".",n===4?100000:n===3?10000:2000,
     l=>(countDigits(l.id)[String(d)]||0)>=n);
   }
  }
- // 40 ID zones, exactly one zone per level
  for(let i=1;i<=40;i++){
   const low=Math.floor((i-1)*MAX_ID/40)+1;
   const high=Math.floor(i*MAX_ID/40);
   register("ID ZONE "+String(i).padStart(2,"0"),"🗺️","The ID falls in number zone "+i+".",5000+i*100,
    l=>Number(l.id)>=low&&Number(l.id)<=high);
  }
- // Exact million milestones, not cumulative awards
  for(let i=1;i<=40;i++){
   register(i+" MILLION MARK","🏁","The exact ID "+(i*1000000).toLocaleString()+".",i>=10?100000:i*25000,
    l=>Number(l.id)===i*1000000);
  }
- // Digit arrangements
  const patterns=[
  ["MIRROR PAIR",l=>l.id.length>=4&&l.id[0]===l.id.at(-1)&&l.id[1]===l.id.at(-2)],
  ["MATCHING ENDS",l=>l.id.length>=2&&l.id[0]===l.id.at(-1)],
@@ -281,35 +250,29 @@ function buildCatalog(){
  ];
  patterns.forEach(([name,fn])=>register(name,"🧩","A special arrangement of digits.",25000,l=>fn(l)));
 
- // Exact counts of each digit
  for(let d=0;d<=9;d++){
   for(let n=1;n<=4;n++){
    register("EXACTLY "+n+" OF "+d,"🔣","The ID contains exactly "+n+" copies of "+d+".",n>=3?25000:2500,
     l=>(countDigits(l.id)[String(d)]||0)===n);
   }
  }
- // Exact digit sums
  for(let sum=1;sum<=50;sum++){
   register("DIGIT SUM "+sum,"➕","The digits add up to exactly "+sum+".",sum>=30?100000:2500,
    l=>digitSum(l.id)===sum);
  }
- // Last two digits, 00 through 99
  for(let n=0;n<100;n++){
   const suffix=String(n).padStart(2,"0");
   register("ENDS IN "+suffix,"🔚","The ID ends in "+suffix+".",n%10===0?10000:1000,
    l=>l.id.length>=2&&l.id.slice(-2)===suffix);
  }
- // Digit sum remainder groups
  for(let r=0;r<10;r++){
   register("DIGIT SUM MOD "+r,"➗","The digit sum leaves remainder "+r+" when divided by 10.",2500,
    l=>digitSum(l.id)%10===r);
  }
- // Digit product categories
  for(let r=0;r<5;r++){
   register("DIGIT PRODUCT CLASS "+r,"✖️","The digit product belongs to class "+r+".",25000,
    l=>{const p=[...l.id].reduce((a,d)=>a*Number(d),1);return p%5===r;});
  }
- // High-value exact milestones
  register("THE MIDPOINT","🌓","The exact midpoint of the ID range.",25000000,l=>l.id==="75000000");
  register("THE BIG ONE","🌌","The highest possible ID in GD INFINITE.",500000000,l=>l.id==="150000000");
  register("ONE MILLION","🎲","The exact ID 1,000,000.",1000000,l=>l.id==="1000000");
@@ -325,7 +288,6 @@ function getBadges(level){
   badges.push({name:"ROBTOP",emoji:"👑",description:"Official main level created by RobTop.",ep:5000000,tier:"ELITE"});
   badges.push({name:"OFFICIAL LEVEL",emoji:"🏛️",description:"One of Geometry Dash's official main levels.",ep:1000000,tier:"MYTHIC"});
  }
- // Safety net: valid levels always receive at least five distinct awards.
  const fallback=[
   ["LEVEL VERIFIED","✅","The level's details were successfully retrieved.",500],
   ["ID CHECKED","🆔","The level ID passed the validity check.",500],
@@ -337,11 +299,9 @@ function getBadges(level){
   if(badges.length>=5)break;
   if(!badges.some(x=>x.name===b[0]))badges.push({name:b[0],emoji:b[1],description:b[2],ep:b[3],tier:"GARBAGE"});
  }
- // Never show duplicate badge names.
  return badges.filter((b,i,a)=>a.findIndex(x=>x.name===b.name)===i);
 }
 
-/* Correct Geometry Dash server response parsing. */
 function parseLevel(raw,id){
  if(typeof raw!=="string")return null;
  raw=raw.trim();
@@ -349,19 +309,8 @@ function parseLevel(raw,id){
  const p=raw.split(":"),f={};
  for(let i=0;i+1<p.length;i+=2)f[p[i]]=p[i+1];
  if(!f["2"])return null;
- const epicRating=Number(f["42"]||0);
- const demon=String(f["17"]||"")==="1";
  return {
   id:String(id),name:f["2"],creatorID:f["6"]||"Unknown",
-  stars:Number(f["18"]||0),
-  featureScore:Number(f["19"]||0),
-  featured:Number(f["19"]||0)>0,
-  epicRating,
-  epic:epicRating===1,
-  legendary:epicRating===2,
-  mythic:epicRating===3,
-  demon,
-  demonDifficulty:Number(f["43"]||-1),
   downloads:Number(f["10"]||0),
   likes:Number(f["14"]||0),
   length:Number(f["15"]||0),
@@ -378,12 +327,9 @@ function parseLevel(raw,id){
 }
 async function lookup(id){
  const key=String(id);
- // Local test mappings for the main RobTop levels.
  if(officialLevels[key]){
   const data=officialLevels[key];
-  return {id:key,name:data[0],creatorID:"RobTop",stars:data[1],
-   featureScore:0,featured:false,epicRating:0,epic:false,legendary:false,
-   mythic:false,demon:[14,18,20].includes(Number(key)),demonDifficulty:-1,
+  return {id:key,name:data[0],creatorID:"RobTop",
    downloads:0,likes:0,length:0,version:0,coins:0,verifiedCoins:false,
    twoPlayer:false,objects:0,dailyNumber:0,gauntlet:false,event:false,robtop:true};
  }
@@ -395,18 +341,11 @@ async function lookup(id){
  return parseLevel(result.response,key);
 }
 function getRarity(level){
- if(level.epicRating===3)return "MYTHIC";
- if(level.epicRating===2)return "LEGENDARY";
- if(level.epicRating===1)return "EPIC";
- if(level.featured)return "FEATURED";
- if(level.stars>0)return "RATED";
- if(level.demon)return "DEMON";
- return "UNRATED";
+ return level.robtop ? "ROBTOP" : "UNRATED";
 }
 function totalEP(badges){return badges.reduce((s,b)=>s+b.ep,0);}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-/* ID reel: all digits spin, then lock left-to-right. */
 function buildDigits(value){
  const display=document.getElementById("idDisplay");
  display.classList.remove("compact");
@@ -441,8 +380,6 @@ function flash(){
  const el=document.getElementById("revealFlash");
  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
 }
-
-/* One-by-one badge reveal with a running EP total. */
 function countTo(from,to,duration){
  return new Promise(resolve=>{
   const start=performance.now(),el=document.getElementById("totalEP");
@@ -492,12 +429,7 @@ async function displayLevel(level){
  document.getElementById("levelName").textContent=level.name;
  document.getElementById("levelCreator").textContent="CREATOR: "+(level.robtop?"RobTop":"ACCOUNT ID "+level.creatorID);
  document.getElementById("rarity").textContent=getRarity(level);
- document.getElementById("levelDescription").textContent=
-  "LEVEL ID: "+level.id+"\nSTARS: "+level.stars+
-  "\nFEATURED: "+(level.featured?"YES":"NO")+
-  "\nEPIC: "+(level.epic?"YES":"NO")+
-  "\nLEGENDARY: "+(level.legendary?"YES":"NO")+
-  "\nMYTHIC: "+(level.mythic?"YES":"NO");
+ document.getElementById("levelDescription").textContent="LEVEL ID: "+level.id;
  const badges=getBadges(level);
  saveLevel(level,badges);
  await revealBadges(badges);
