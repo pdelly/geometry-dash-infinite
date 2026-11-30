@@ -1,156 +1,621 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD INFINITE</title>
 <style>
-*{box-sizing:border-box} :root{--bg:#050505;--panel:#121212;--panel2:#090909;--border:#303030;--text:#f5f5f5;--muted:#888;--button:#252525}
+*{box-sizing:border-box}
+:root{--bg:#050505;--panel:#121212;--panel2:#090909;--border:#303030;--text:#f5f5f5;--muted:#888;--button:#252525}
 body.light{--bg:#eee;--panel:#fff;--panel2:#f5f5f5;--border:#ccc;--text:#171717;--muted:#666;--button:#e2e2e2}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
-button{cursor:pointer;font-weight:bold;color:var(--text)}header{text-align:center;padding:25px 10px 10px}.logo{font-size:46px;font-weight:1000;letter-spacing:2px}.logo span{color:#aaa}.subtitle{color:var(--muted);font-size:11px;letter-spacing:4px;margin-top:6px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}.tab,.secondary{background:var(--button);border:1px solid var(--border);border-radius:9px;padding:11px 18px}.tab{color:var(--muted)}.tab.active{border-color:var(--text);color:var(--text)}
-main{width:min(900px,94vw);margin:12px auto 50px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px}h2{margin:0 0 14px;font-size:19px}.small{color:var(--muted);font-size:12px}.center{text-align:center}.name{font-size:clamp(25px,5vw,40px);font-weight:1000;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:12px;line-height:1.8;margin-top:8px}
+button{cursor:pointer;font-weight:bold;color:var(--text)}
+header{text-align:center;padding:25px 10px 10px}
+.logo{font-size:46px;font-weight:1000;letter-spacing:2px}
+.logo span{color:#aaa}
+.subtitle{color:var(--muted);font-size:11px;letter-spacing:4px;margin-top:6px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+.tab,.secondary{background:var(--button);border:1px solid var(--border);border-radius:9px;padding:11px 18px}
+.tab{color:var(--muted)}
+.tab.active{border-color:var(--text);color:var(--text)}
+main{width:min(900px,94vw);margin:12px auto 50px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px}
+h2{margin:0 0 14px;font-size:19px}
+.small{color:var(--muted);font-size:12px}
+.center{text-align:center}
+.name{font-size:clamp(25px,5vw,40px);font-weight:1000;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:12px;line-height:1.8;margin-top:8px}
 .id{font-size:clamp(35px,8vw,65px);font-weight:1000;letter-spacing:4px;min-height:75px;margin:15px 0;text-shadow:0 0 20px #8884;overflow-wrap:anywhere}
-.rarity{display:inline-block;padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--button);font-weight:1000;letter-spacing:1px;margin:8px}.ep{font-size:clamp(28px,6vw,44px);color:#ffd34e;font-weight:1000}
-.generatewrap{text-align:center;padding:20px}.generate{width:min(290px,85vw);height:70px;border-radius:15px;font-size:22px;letter-spacing:3px;border:2px solid var(--border);background:var(--button);font-weight:1000}.generate:active{transform:translateY(3px)}.generate:disabled{opacity:.5}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.secondary{padding:10px 14px}.badges{display:grid;gap:9px;margin-top:12px}.badge{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:appear .25s}.badge strong{display:block}.badge small{display:block;color:var(--muted);margin-top:5px}.bep{color:#ffd34e;font-weight:1000;white-space:nowrap}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes roll{50%{filter:brightness(1.8);transform:scale(1.02)}}.rolling{animation:roll .3s infinite}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:14px;text-align:center;color:var(--muted);font-size:12px}.stat b{display:block;font-size:23px;color:var(--text);margin-top:6px}
-.collectionrow{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px}.hidden{display:none!important}.tierrow{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid var(--border);font-size:13px}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-.r-garbage{color:#777}.r-junk{color:#98765a}.r-trash{color:#b45d48}.r-basic{color:#aaa}.r-common{color:#ddd}.r-uncommon{color:#55df77}.r-rare{color:#55aaff}.r-epic{color:#bb77ff}.r-anomaly{color:#ff55cc}.r-mythic{color:#ff5555}.r-elite{color:#ff963d}.r-celestial{color:#55eaff}.r-exotic{color:#42d6bd}.r-legendary{color:#ffd34e}.r-divine{color:#fff}.r-godlike{color:#ff45e6}.r-infinite{color:#bd7aff}.r-singularity{text-shadow:0 0 12px white,0 0 24px #a855ff}
+.rarity{display:inline-block;padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--button);font-weight:1000;letter-spacing:1px;margin:8px}
+.ep{font-size:clamp(28px,6vw,44px);color:#ffd34e;font-weight:1000}
+.generatewrap{text-align:center;padding:20px}
+.generate{width:min(290px,85vw);height:70px;border-radius:15px;font-size:22px;letter-spacing:3px;border:2px solid var(--border);background:var(--button);font-weight:1000}
+.generate:active{transform:translateY(3px)}
+.generate:disabled{opacity:.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.secondary{padding:10px 14px}
+.badges{display:grid;gap:9px;margin-top:12px}
+.badge{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:appear .25s}
+.badge strong{display:block}
+.badge small{display:block;color:var(--muted);margin-top:5px}
+.bep{color:#ffd34e;font-weight:1000;white-space:nowrap}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes roll{50%{filter:brightness(1.8);transform:scale(1.02)}}
+.rolling{animation:roll .3s infinite}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:14px;text-align:center;color:var(--muted);font-size:12px}
+.stat b{display:block;font-size:23px;color:var(--text);margin-top:6px}
+.collectionrow{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px}
+.hidden{display:none!important}
+.tierrow{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid var(--border);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.r-garbage{color:#777}
+.r-junk{color:#98765a}
+.r-trash{color:#b45d48}
+.r-basic{color:#aaa}
+.r-common{color:#ddd}
+.r-uncommon{color:#55df77}
+.r-rare{color:#55aaff}
+.r-epic{color:#bb77ff}
+.r-anomaly{color:#ff55cc}
+.r-mythic{color:#ff5555}
+.r-elite{color:#ff963d}
+.r-celestial{color:#55eaff}
+.r-exotic{color:#42d6bd}
+.r-legendary{color:#ffd34e}
+.r-divine{color:#fff}
+.r-godlike{color:#ff45e6}
+.r-infinite{color:#bd7aff}
+.r-singularity{text-shadow:0 0 12px white,0 0 24px #a855ff}
 @media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.tab{padding:10px 14px}}
 </style>
 </head>
 <body>
-<header><div class="logo">GD <span>∞</span> INFINITE</div><div class="subtitle">THE GEOMETRY DASH NUMBER RNG</div><div style="margin-top:12px"><button class="secondary" id="themeBtn">☀ LIGHT MODE</button></div></header>
-<nav><button class="tab active" data-tab="roll">ROLL</button><button class="tab" data-tab="collection">COLLECTION</button><button class="tab" data-tab="badges">BADGES</button></nav>
+<header>
+<div class="logo">GD <span>∞</span> INFINITE</div>
+<div class="subtitle">THE GEOMETRY DASH NUMBER RNG</div>
+<div style="margin-top:12px"><button class="secondary" id="themeBtn">☀ LIGHT MODE</button></div>
+</header>
+
+<nav>
+<button class="tab active" data-tab="roll">ROLL</button>
+<button class="tab" data-tab="collection">COLLECTION</button>
+<button class="tab" data-tab="badges">BADGES</button>
+</nav>
+
 <main>
-<section id="roll" class="page"><div class="panel"><div class="center"><div class="name" id="levelName">READY TO ROLL?</div><div class="meta" id="levelMeta">Generate a random Geometry Dash level.</div><div class="id" id="idDisplay">∞</div><div id="numberRarity" class="rarity">AWAITING ROLL</div><div class="small">TOTAL EXPERIENCE POINTS</div><div class="ep" id="epTotal">0 EP</div></div><div class="generatewrap"><button class="generate" id="generateBtn">GENERATE</button></div><div class="row"><button class="secondary" id="autoBtn">AUTO: OFF</button><span class="small" id="autoStatus">Auto roll off</span></div></div>
-<div class="panel"><div class="row"><h2>Badge reveal</h2><span class="small" id="badgeCount">0 badges</span></div><div class="badges" id="badgeList"><div class="small">Press GENERATE to roll.</div></div></div></section>
-<section id="collection" class="page hidden"><div class="panel"><div class="row"><h2>Your collection</h2><button class="secondary" id="clearCollection">CLEAR</button></div><div class="stats"><div class="stat">Levels rolled<b id="colLevels">0</b></div><div class="stat">Total EP<b id="colEP">0</b></div><div class="stat">Badges found<b id="colBadges">0</b></div></div><div id="collectionList" style="margin-top:15px"></div></div></section>
-<section id="badges" class="page hidden"><div class="panel"><h2>Badge rarities</h2><div id="badgeTiers"></div></div><div class="panel"><h2>Roll rarities</h2><div id="numberTiers"></div></div><div class="panel"><h2>How it works</h2><p class="small">Badges reveal one at a time. Each badge adds EP. The roll rarity appears only after the badge reveal finishes.</p></div></section>
-</main><footer>GD INFINITE • Geometry Dash fan project</footer>
+<section id="roll" class="page">
+<div class="panel">
+<div class="center">
+<div class="name" id="levelName">READY TO ROLL?</div>
+<div class="meta" id="levelMeta">Generate a random Geometry Dash level.</div>
+<div class="id" id="idDisplay">∞</div>
+<div id="numberRarity" class="rarity">AWAITING ROLL</div>
+<div class="small">TOTAL EXPERIENCE POINTS</div>
+<div class="ep" id="epTotal">0 EP</div>
+</div>
+<div class="generatewrap">
+<button class="generate" id="generateBtn">GENERATE</button>
+</div>
+<div class="row">
+<button class="secondary" id="autoBtn">AUTO: OFF</button>
+<span class="small" id="autoStatus">Auto roll off</span>
+</div>
+</div>
+
+<div class="panel">
+<div class="row">
+<h2>Badge reveal</h2>
+<span class="small" id="badgeCount">0 badges</span>
+</div>
+<div class="badges" id="badgeList"><div class="small">Press GENERATE to roll.</div></div>
+</div>
+</section>
+
+<section id="collection" class="page hidden">
+<div class="panel">
+<div class="row">
+<h2>Your collection</h2>
+<button class="secondary" id="clearCollection">CLEAR</button>
+</div>
+<div class="stats">
+<div class="stat">Levels rolled<b id="colLevels">0</b></div>
+<div class="stat">Total EP<b id="colEP">0</b></div>
+<div class="stat">Badges found<b id="colBadges">0</b></div>
+</div>
+<div id="collectionList" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section id="badges" class="page hidden">
+<div class="panel">
+<h2>Badge rarities</h2>
+<div id="badgeTiers"></div>
+</div>
+<div class="panel">
+<h2>Roll rarities</h2>
+<div id="numberTiers"></div>
+</div>
+<div class="panel">
+<h2>How it works</h2>
+<p class="small">Badges reveal one at a time. Each badge adds EP. The roll rarity appears only after the badge reveal finishes.</p>
+</div>
+</section>
+</main>
+
+<footer>GD INFINITE • Geometry Dash fan project</footer>
+
 <script>
 const API="https://gd-infinite-api.paulsscratchacount.workers.dev/";
 const MAX_ID=15000000,$=id=>document.getElementById(id);
 let autoRunning=false,collection=[],audioCtx=null;
-const badgeTiers=[["COMMON",100,1999],["UNCOMMON",2000,9999],["RARE",10000,49999],["EPIC",50000,99999],["ANOMALY",100000,499999],["MYTHIC",500000,999999],["ELITE",1000000,2999999],["CELESTIAL",3000000,9999999],["EXOTIC",10000000,99999999],["LEGENDARY",100000000,199999999],["DIVINE",200000000,399999999],["GODLIKE",400000000,599999999],["INFINITE",600000000,Infinity]];
-const numberTiers=[["GARBAGE",500,999],["JUNK",1000,1999],["TRASH",2000,3999],["BASIC",4000,5999],["COMMON",6000,10000],["UNCOMMON",10001,24999],["RARE",25000,99999],["EPIC",100000,499999],["ANOMALY",500000,999999],["MYTHIC",1000000,2999999],["ELITE",3000000,9999999],["CELESTIAL",10000000,24999999],["EXOTIC",25000000,49999999],["LEGENDARY",50000000,99999999],["DIVINE",100000000,149999999],["GODLIKE",150000000,249999999],["INFINITE",250000000,399999999],["SINGULARITY",400000000,1000000000]];
-const rc={GARBAGE:"r-garbage",JUNK:"r-junk",TRASH:"r-trash",BASIC:"r-basic",COMMON:"r-common",UNCOMMON:"r-uncommon",RARE:"r-rare",EPIC:"r-epic",ANOMALY:"r-anomaly",MYTHIC:"r-mythic",ELITE:"r-elite",CELESTIAL:"r-celestial",EXOTIC:"r-exotic",LEGENDARY:"r-legendary",DIVINE:"r-divine",GODLIKE:"r-godlike",INFINITE:"r-infinite",SINGULARITY:"r-singularity"};
+
+const badgeTiers=[
+["COMMON",100,1999],
+["UNCOMMON",2000,9999],
+["RARE",10000,49999],
+["EPIC",50000,99999],
+["ANOMALY",100000,499999],
+["MYTHIC",500000,999999],
+["ELITE",1000000,2999999],
+["CELESTIAL",3000000,9999999],
+["EXOTIC",10000000,99999999],
+["LEGENDARY",100000000,199999999],
+["DIVINE",200000000,399999999],
+["GODLIKE",400000000,599999999],
+["INFINITE",600000000,Infinity]
+];
+
+const numberTiers=[
+["GARBAGE",500,999],
+["JUNK",1000,1999],
+["TRASH",2000,3999],
+["BASIC",4000,5999],
+["COMMON",6000,10000],
+["UNCOMMON",10001,24999],
+["RARE",25000,99999],
+["EPIC",100000,499999],
+["ANOMALY",500000,999999],
+["MYTHIC",1000000,2999999],
+["ELITE",3000000,9999999],
+["CELESTIAL",10000000,24999999],
+["EXOTIC",25000000,49999999],
+["LEGENDARY",50000000,99999999],
+["DIVINE",100000000,149999999],
+["GODLIKE",150000000,249999999],
+["INFINITE",250000000,399999999],
+["SINGULARITY",400000000,1000000000]
+];
+
+const rc={
+GARBAGE:"r-garbage",JUNK:"r-junk",TRASH:"r-trash",BASIC:"r-basic",
+COMMON:"r-common",UNCOMMON:"r-uncommon",RARE:"r-rare",EPIC:"r-epic",
+ANOMALY:"r-anomaly",MYTHIC:"r-mythic",ELITE:"r-elite",
+CELESTIAL:"r-celestial",EXOTIC:"r-exotic",LEGENDARY:"r-legendary",
+DIVINE:"r-divine",GODLIKE:"r-godlike",INFINITE:"r-infinite",
+SINGULARITY:"r-singularity"
+};
+
 const fmt=n=>Math.floor(n).toLocaleString("en-US");
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function badgeRarity(ep){return [...badgeTiers].reverse().find(t=>ep>=t[1])?.[0]||"COMMON"}
-function rollRarity(ep){return [...numberTiers].reverse().find(t=>ep>=t[1])?.[0]||"GARBAGE"}
-function addBadge(a,n,e,d=""){if(!a.some(x=>x.name===n))a.push({name:n,ep:e,rarity:badgeRarity(e),desc:d})}
-function tone(freq=500,duration=.08){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.04,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
-function parseRaw(raw){const f=String(raw).split(":"),d={};for(let i=0;i+1<f.length;i+=2)if(/^\d+$/.test(f[i]))d[f[i]]=f[i+1];return d}
-function parseLevel(raw,id,x={}){const d=parseRaw(raw),name=String(d["2"]||x.name||"UNKNOWN LEVEL").trim(),creator=x.creatorName||x.author||x.creator||"",stars=Number(d["18"]||0),featureScore=Number(d["19"]||0),demon=d["17"]==="1",auto=x.auto===true,diff=Number(d["9"]||0);let difficulty="N/A";if(demon)difficulty="Demon";else if(auto)difficulty="Auto";else difficulty=({10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[diff]||"N/A";let length=Number(d["15"]);if(!Number.isFinite(length))length=null;const platformer=x.platformer===true||x.isPlatformer===true;if(platformer)length="PLAT";return{id:String(id),name:name||"UNKNOWN LEVEL",creator:creator&&creator!=="-"?creator:"Unknown Creator",stars,demon,auto,difficulty,rated:stars>0,featured:featureScore>0,epic:x.epic===true||Number(x.ratingTier)>=2,legendary:x.legendary===true||Number(x.ratingTier)>=3,mythic:x.mythic===true||Number(x.ratingTier)>=4,version:Number(d["13"]||0),length,platformer,raw:d}}function getBadges(L){
- const b=[],id=String(L.id),digits=[...id].map(Number),sum=digits.reduce((a,v)=>a+v,0),unique=new Set(id),count=n=>digits.filter(x=>x===n).length;
- // Big special awards
- if(id==="1")addBadge(b,"THE ONE",1000000000,"Exact level ID 1.");
- const robtop={"128":"Stereo Madness","129":"Back on Track","130":"Polargeist","131":"Dry Out","132":"Base After Base","133":"Can't Let Go","134":"Jumper","135":"Time Machine","136":"Cycles","137":"xStep","138":"Clutterfunk","139":"Theory of Everything","140":"Electroman Adventures","141":"Clubstep","142":"Electrodynamix","143":"Hexagon Force","144":"Blast Processing","145":"Theory of Everything 2","146":"Geometrical Dominator","147":"Deadlocked","148":"Fingerdash","149":"Dash"};
- if(robtop[id])addBadge(b,"ROBTOP LEVEL: "+robtop[id],600000000,"An official RobTop level.");
- if(L.creator.toLowerCase().includes("robtop"))addBadge(b,"ROB'S FAVORITE",100000000,"A level created by RobTop.");
- if(L.rated)addBadge(b,"RATED",150000000,"This level has an official rating.");
- if(L.featured)addBadge(b,"FEATURED",199999999,"This level is featured.");
- if(L.epic)addBadge(b,"EPIC",250000000,"This level has an Epic rating.");
- if(L.legendary)addBadge(b,"LEGENDARY",250000000,"This level has a Legendary rating.");
- if(L.mythic)addBadge(b,"MYTHIC",500000000,"This level has a Mythic rating.");
- if(L.auto)addBadge(b,"AUTO!",250000000,"This level is rated Auto.");
- if(L.demon)addBadge(b,"DEMON",200000000,"This level is rated Demon.");
- if(!L.rated)addBadge(b,"RECENT TAB",100,"An unrated level.");
- if(L.length===0)addBadge(b,"TINY LEVEL",100,"A tiny level.");
- if(L.length===1)addBadge(b,"SHORT LEVEL",100,"A short level.");
- if(L.length===2)addBadge(b,"MEDIUM LEVEL",100,"A medium level.");
- if(L.length===3)addBadge(b,"LONG LEVEL",100,"A long level.");
- if(L.length===4)addBadge(b,"XL LEVEL",100,"An XL level.");
- if(L.platformer)addBadge(b,"PLATFORMER",2000,"A platformer level.");
- if(L.version===1)addBadge(b,"1.0s",45000,"A version 1.0 level.");
- if(L.version===22)addBadge(b,"2.2 GENERATION",100000000,"A version 2.2 level.");
- // Common ID patterns
- if(Number(id)%2===1)addBadge(b,"ODD ID",100,"The ID is odd.");
- else addBadge(b,"EVEN ID",100,"The ID is even.");
- if(id.endsWith("5"))addBadge(b,"ENDS IN 5",100,"The ID ends in 5.");
- if(id.endsWith("0"))addBadge(b,"ENDS IN 0",100,"The ID ends in 0.");
- if(id.endsWith("7"))addBadge(b,"ENDS IN 7",100,"The ID ends in 7.");
- if(id.endsWith("3"))addBadge(b,"ENDS IN 3",100,"The ID ends in 3.");
- if(id.endsWith("9"))addBadge(b,"ENDS IN 9",100,"The ID ends in 9.");
- if(id.startsWith("1"))addBadge(b,"FIRST DIGIT 1",100,"The ID starts with 1.");
- if(id.startsWith("2"))addBadge(b,"FIRST DIGIT 2",100,"The ID starts with 2.");
- if(id.startsWith("3"))addBadge(b,"FIRST DIGIT 3",100,"The ID starts with 3.");
- if(id.length===7)addBadge(b,"SEVEN DIGITS",500,"The ID has seven digits.");
- if(id.length===8)addBadge(b,"EIGHT DIGITS",1000,"The ID has eight digits.");
- if(new Set(id).size===1)addBadge(b,"REPEATING DIGITS",5000,"Every digit is the same.");
- if(digits.every((v,i)=>i===0||v>=digits[i-1]))addBadge(b,"ASCENDING",2000,"Digits never decrease.");
- if(digits.every((v,i)=>i===0||v<=digits[i-1]))addBadge(b,"DESCENDING",2000,"Digits never increase.");
- if(id===id.split("").reverse().join(""))addBadge(b,"PALINDROME",12000,"The ID reads the same backwards.");
- if(sum%3===0)addBadge(b,"DIVISIBLE BY THREE",1000,"The digit sum is divisible by 3.");
- if(sum%5===0)addBadge(b,"DIVISIBLE BY FIVE",1000,"The digit sum is divisible by 5.");
- if(sum%9===0)addBadge(b,"DIVISIBLE BY NINE",2000,"The digit sum is divisible by 9.");
- if(count(0)>=2)addBadge(b,"DOUBLE ZERO",1000,"Has at least two zeroes.");
- if(count(1)>=2)addBadge(b,"DOUBLE ONE",1000,"Has at least two ones.");
- if(count(2)>=2)addBadge(b,"DOUBLE TWO",1000,"Has at least two twos.");
- if(count(3)>=2)addBadge(b,"DOUBLE THREE",1000,"Has at least two threes.");
- if(count(4)>=2)addBadge(b,"DOUBLE FOUR",1000,"Has at least two fours.");
- if(count(5)>=2)addBadge(b,"DOUBLE FIVE",1000,"Has at least two fives.");
- if(count(6)>=2)addBadge(b,"DOUBLE SIX",1000,"Has at least two sixes.");
- if(count(7)>=2)addBadge(b,"DOUBLE SEVEN",1000,"Has at least two sevens.");
- if(count(8)>=2)addBadge(b,"DOUBLE EIGHT",1000,"Has at least two eights.");
- if(count(9)>=2)addBadge(b,"DOUBLE NINE",1000,"Has at least two nines.");
- // Distinct rare numeric structures
- const numeric=Number(id),sqrt=Math.sqrt(numeric);
- if(numeric>0&&Number.isInteger(sqrt))addBadge(b,"2ND POWER",50000,"A perfect square.");
- if(id.length>=5&&digits.every(v=>[2,3,5,7].includes(v)))addBadge(b,"PRIME DIGITS",18000,"Every digit is prime.");
- if(id.length>=4&&unique.size===id.length&&digits.slice().sort((a,c)=>a-c).every((v,i,a)=>i===0||v===a[i-1]+1))addBadge(b,"SCRAMBLE",22000,"Sorted digits form a consecutive run.");
- if(id.includes("666"))addBadge(b,"DEVIL",27000,"Contains 666.");
- if(id.includes("777"))addBadge(b,"JACKPOT",27000,"Contains 777.");
- if(id.includes("999"))addBadge(b,"JUICE WRLD",25900,"Contains 999.");
- if(id.includes("007"))addBadge(b,"SECRET AGENT",34600,"Contains 007.");
- if(id.includes("037"))addBadge(b,"LEO",34600,"Contains 037.");
- if(id.includes("747"))addBadge(b,"JUMBO JET",25700,"Contains 747.");
- if(id.includes("787"))addBadge(b,"JET 787",25700,"Contains 787.");
- if(id.includes("767"))addBadge(b,"JET 767",25700,"Contains 767.");
- if(id.includes("757"))addBadge(b,"JET 757",25700,"Contains 757.");
- if(id.includes("737"))addBadge(b,"JET 737",25700,"Contains 737.");
- if(id.includes("727"))addBadge(b,"WYSI",25700,"Contains 727.");
- // A large set of individual memorable sequences, each with its own trigger
- const motifs=[["PLAYER 456","456"],["369","369"],["505","505"],["BOB","808"],["ERROR 404","404"],["LOL","707"],["ORIENTATION","101"],["240 FPS","240"],["BEE","338"],["BOO","800"],["BOTANIST","420"],["CALENDAR","365"],["E SLICE","271"],["EMERGENCY","911"],["FIBONACCI SLICE","112"],["FOREVER","224"],["MED CHECK","504"],["PERFECT GAME","300"],["PI SLICE","314"],["SPARTANS","117"],["DRASTIX","235"],["9 TO 5","925"],["APOGEE","405"],["COUNTDOWN","109876"],["CYCLIC","142857"],["LEET","1337"],["KAPREKAR","6174"],["NICE","69"],["MEANING","42"],["HELL","7734"],["LOSE","3507"],["SILVER RATIO","241421"],["PYTHAG","91625"],["UNIVERSAL ANSWER","424242"],["PERFECT VISION","2020"],["ORWELLIAN","1984"],["GROUNDHOG","365365"],["MAYDAY","911911"],["MOON DISTANCE","384400"],["I LOVE YOU","143"],["FULL CIRCLE","360"],["FULL DAY","86400"],["AROUND THE CLOCK","24"],["SIX SEVEN","67"],["EIGHTY SIX","86"],["GOLDEN ERA","2016"],["SUMMER BREAK","104"],["HI","14"],["EXACT 1987","1987"],["EXACT 2077","2077"],["EXACT 2099","2099"]];
- for(const [name,pattern] of motifs)if(id.includes(pattern))addBadge(b,name,25000,"Contains "+pattern+".");
- // Special Geometry Dash / meme IDs
- if(id.includes("80085"))addBadge(b,"80085",5000005,"Contains 80085.");
- if(id.includes("8008"))addBadge(b,"8008",333334,"Contains 8008.");
- if(id==="8008"||/^0*(8008)+$/.test(id))addBadge(b,"EXACT 8008",50000050,"Exact 8008 pattern.");
- if(id.includes("80008")||(id.match(/8008/g)||[]).length>1)addBadge(b,"SUPERBOOB",100000000,"Rare repeated 8008 pattern.");
- if(id==="17776")addBadge(b,"17776",100000100,"Exact 17776.");
- if(id==="55")addBadge(b,"KINGSSAMMELOTS MEME",2000,"Exact ID 55.");
- if(id==="92")addBadge(b,"VORTROX CURSE",5000,"Exact ID 92.");
- if(id==="333")addBadge(b,"TRIPLE SPIKE",1000,"Exact ID 333.");
- if(id==="999")addBadge(b,"NINE CIRCLES",1000,"Exact ID 999.");
- if(id==="676767")addBadge(b,"BRAINROT",500000,"Exact ID 676767.");
- if(id==="676741"||id==="674141")addBadge(b,"BRAINROT EMPEROR",5000000,"Exact brainrot number.");
- if(id==="420420")addBadge(b,"DOUBLE AFTERNOON",500000,"Exact ID 420420.");
- if(id==="666666")addBadge(b,"INFERNAL",500000,"Exact ID 666666.");
- if(id==="777777")addBadge(b,"JACKPOT SIX",5000000,"Exact ID 777777.");
- if(id==="696969")addBadge(b,"VERY VERY NICE",5000000,"Exact ID 696969.");
- if(id==="224224")addBadge(b,"FOREVER AND EVER",500000,"Exact ID 224224.");
- if(id==="747747")addBadge(b,"JUMBO JET SET",500000,"Exact ID 747747.");
- if(id==="711117")addBadge(b,"TRUE SPARTAN",500000,"Exact ID 711117.");
- if(id==="10565740")addBadge(b,"EXACT BLOODBATH",600000000,"Exact Bloodbath ID.");
- // Guarantee is achieved through real independent rules; no fake filler badges.
- return b;
-}async function animateID(id){const el=$("idDisplay"),target=String(id),digits="0123456789";let locked="";el.textContent="";el.classList.add("rolling");for(let p=0;p<target.length;p++){for(let i=0;i<10+p*2;i++){el.textContent=locked+digits[Math.floor(Math.random()*10)]+"·".repeat(target.length-p-1);await new Promise(r=>setTimeout(r,35+p*8))}locked+=target[p];el.textContent=locked+"·".repeat(target.length-p-1);await new Promise(r=>setTimeout(r,120))}el.textContent=target;el.classList.remove("rolling")}
-async function countEP(target){const el=$("epTotal"),start=Number(el.dataset.value||0),diff=target-start;if(diff<=0){el.textContent=fmt(target)+" EP";el.dataset.value=target;return}let i=0;return new Promise(done=>{const t=setInterval(()=>{i++;el.textContent=fmt(start+diff*i/18)+" EP";if(i>=18){clearInterval(t);el.textContent=fmt(target)+" EP";el.dataset.value=target;done()}},20)})}
-async function reveal(badges){const list=$("badgeList");list.innerHTML="";$("badgeCount").textContent=badges.length+" badges";let ep=0;$("numberRarity").textContent="CALCULATING...";$("numberRarity").className="rarity";const ordered=[...badges].sort((a,b)=>a.ep-b.ep||a.name.localeCompare(b.name));for(const x of ordered){ep+=x.ep;const div=document.createElement("div");div.className="badge";div.innerHTML=`<div><strong>${esc(x.name)}</strong><small><span class="${rc[x.rarity]}">${esc(x.rarity)}</span> • ${esc(x.desc)}</small></div><div class="bep">+${fmt(x.ep)} EP</div>`;list.insertBefore(div,list.firstChild);await countEP(ep);tone(450,.06);await new Promise(r=>setTimeout(r,500))}const r=rollRarity(ep),box=$("numberRarity");box.textContent=r;box.className="rarity "+(rc[r]||"");tone(800,.18);await new Promise(r=>setTimeout(r,500));return ep}
-async function getRandomLevel(){for(let i=0;i<25;i++){const id=String(Math.floor(Math.random()*MAX_ID)+1);$("levelMeta").textContent="Searching for a random level... "+(i+1)+"/25";try{const res=await fetch(API+"?id="+id);if(!res.ok)continue;const data=await res.json(),raw=data.response;if(!raw)continue;const L=parseLevel(raw,id,data);if(L.name&&L.name!=="UNKNOWN LEVEL")return L}catch(e){}}throw new Error("Couldn't find a level. Try again.")}
-async function generate(){const btn=$("generateBtn");if(btn.disabled)return;btn.disabled=true;$("badgeList").innerHTML='<div class="small">Finding a random level...</div>';$("badgeCount").textContent="Searching";$("levelName").textContent="ROLLING...";$("levelMeta").textContent="Searching for a random Geometry Dash level";$("idDisplay").textContent="∞";$("epTotal").textContent="0 EP";$("epTotal").dataset.value="0";$("numberRarity").textContent="ROLLING";$("numberRarity").className="rarity";try{const L=await getRandomLevel();const len=L.length===null?"Unknown":L.length==="PLAT"?"Platformer":["Tiny","Short","Medium","Long","XL"][L.length]||"Unknown";$("levelMeta").textContent="Rolling for a random level...";await animateID(L.id);$("levelName").textContent=L.name;$("levelMeta").textContent=`Creator: ${L.creator} • Difficulty: ${L.difficulty} • ID: ${L.id} • Length: ${len}`;const badges=getBadges(L),total=await reveal(badges);collection.push({name:L.name,creator:L.creator,id:L.id,ep:total,badges:badges.length});renderStats();renderCollection()}catch(e){$("levelName").textContent="ROLL FAILED";$("levelMeta").textContent=e.message;$("badgeList").innerHTML='<div class="small">Try GENERATE again.</div>';$("badgeCount").textContent="No roll"}finally{btn.disabled=false}}
-function renderStats(){$("colLevels").textContent=collection.length;$("colEP").textContent=fmt(collection.reduce((a,x)=>a+x.ep,0));$("colBadges").textContent=collection.reduce((a,x)=>a+x.badges,0)}
-function renderCollection(){const el=$("collectionList");if(!collection.length){el.innerHTML='<div class="small">No levels collected yet.</div>';return}el.innerHTML=[...collection].reverse().map(x=>`<div class="collectionrow"><div><strong>${esc(x.name)}</strong><div class="small">Creator: ${esc(x.creator)} • ID ${esc(x.id)} • ${x.badges} badges</div></div><strong style="color:#ffd34e">${fmt(x.ep)} EP</strong></div>`).join("")}
-function fillTiers(){$("badgeTiers").innerHTML=badgeTiers.map(t=>`<div class="tierrow"><strong class="${rc[t[0]]}">${t[0]}</strong><span class="small">${fmt(t[1])} – ${t[2]===Infinity?"∞":fmt(t[2])} EP</span></div>`).join("");$("numberTiers").innerHTML=numberTiers.map(t=>`<div class="tierrow"><strong class="${rc[t[0]]}">${t[0]}</strong><span class="small">${fmt(t[1])} – ${fmt(t[2])} EP</span></div>`).join("")}
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.tab))}));
-$("generateBtn").onclick=generate;$("autoBtn").onclick=()=>{autoRunning=!autoRunning;$("autoBtn").textContent=autoRunning?"AUTO: ON":"AUTO: OFF";$("autoStatus").textContent=autoRunning?"Auto roll running":"Auto roll off";if(autoRunning)autoLoop()};
-async function autoLoop(){while(autoRunning){if(!$("generateBtn").disabled)await generate();else await new Promise(r=>setTimeout(r,250));if(autoRunning)await new Promise(r=>setTimeout(r,500))}}
-$("clearCollection").onclick=()=>{if(!confirm("Clear your collection?"))return;collection=[];renderStats();renderCollection()};
-function setTheme(light){document.body.classList.toggle("light",light);$("themeBtn").textContent=light?"☾ DARK MODE":"☀ LIGHT MODE";try{localStorage.setItem("gd-infinite-theme",light?"light":"dark")}catch(e){}}
-$("themeBtn").onclick=()=>setTheme(!document.body.classList.contains("light"));try{setTheme(localStorage.getItem("gd-infinite-theme")==="light")}catch(e){setTheme(false)}
-fillTiers();renderStats();renderCollection();
-</script></body></html>
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function badgeRarity(ep){
+return [...badgeTiers].reverse().find(t=>ep>=t[1])?.[0]||"COMMON";
+}
+
+function rollRarity(ep){
+return [...numberTiers].reverse().find(t=>ep>=t[1])?.[0]||"GARBAGE";
+}
+
+function addBadge(a,n,e,d=""){
+if(!a.some(x=>x.name===n))a.push({name:n,ep:e,rarity:badgeRarity(e),desc:d});
+}
+
+function tone(freq=500,duration=.08){
+try{
+audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.frequency.value=freq;
+o.type="sine";
+g.gain.setValueAtTime(.04,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+o.connect(g);
+g.connect(audioCtx.destination);
+o.start();
+o.stop(audioCtx.currentTime+duration);
+}catch(e){}
+}
+
+function parseRaw(raw){
+const f=String(raw).split(":"),d={};
+for(let i=0;i+1<f.length;i+=2)if(/^\d+$/.test(f[i]))d[f[i]]=f[i+1];
+return d;
+}
+
+function parseLevel(raw,id,x={}){
+if(raw&&typeof raw==="object")x=raw;
+const d=typeof raw==="string"?parseRaw(raw):{};
+const name=String(d["2"]||x.name||"UNKNOWN LEVEL").trim();
+const creator=x.creatorName||x.author||x.creator||"";
+const stars=Number(d["18"]||x.stars||0);
+const featureScore=Number(d["19"]||0);
+const rawDemon=d["17"]==="1";
+const demon=rawDemon||String(x.difficulty||"").toLowerCase().includes("demon");
+const auto=x.auto===true||String(x.difficulty||"").toLowerCase()==="auto";
+const diff=Number(d["9"]||0);
+let difficulty=x.difficulty||"N/A";
+
+if(rawDemon)difficulty="Demon";
+else if(auto)difficulty="Auto";
+else if(typeof x.difficulty==="number"){
+difficulty=({0:"N/A",10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[x.difficulty]||"N/A";
+}else if(!x.difficulty){
+difficulty=({10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[diff]||"N/A";
+}
+
+let length=Number(d["15"]||x.length);
+if(!Number.isFinite(length))length=null;
+if(String(x.length||"").toLowerCase()==="platformer")length="PLAT";
+const platformer=x.platformer===true||x.isPlatformer===true||length==="PLAT";
+if(platformer)length="PLAT";
+
+return{
+id:String(id),name:name||"UNKNOWN LEVEL",
+creator:creator&&creator!=="-"?creator:"Unknown Creator",
+stars,demon,auto,difficulty,
+rated:stars>0||x.rated===true,
+featured:featureScore>0||x.featured===true,
+epic:x.epic===true||Number(x.ratingTier)>=2,
+legendary:x.legendary===true||Number(x.ratingTier)>=3,
+mythic:x.mythic===true||Number(x.ratingTier)>=4,
+version:Number(d["13"]||x.version||0),
+length,platformer,raw:d
+};
+}
+
+function getBadges(L){
+const b=[],id=String(L.id),digits=[...id].map(Number),sum=digits.reduce((a,v)=>a+v,0),unique=new Set(id),count=n=>digits.filter(x=>x===n).length;
+
+if(id==="1")addBadge(b,"THE ONE",1000000000,"Exact level ID 1.");
+
+const robtop={
+"128":"Stereo Madness","129":"Back on Track","130":"Polargeist",
+"131":"Dry Out","132":"Base After Base","133":"Can't Let Go",
+"134":"Jumper","135":"Time Machine","136":"Cycles","137":"xStep",
+"138":"Clutterfunk","139":"Theory of Everything",
+"140":"Electroman Adventures","141":"Clubstep","142":"Electrodynamix",
+"143":"Hexagon Force","144":"Blast Processing",
+"145":"Theory of Everything 2","146":"Geometrical Dominator",
+"147":"Deadlocked","148":"Fingerdash","149":"Dash"
+};
+
+if(robtop[id])addBadge(b,"ROBTOP LEVEL: "+robtop[id],600000000,"An official RobTop level.");
+if(L.creator.toLowerCase().includes("robtop"))addBadge(b,"ROB'S FAVORITE",100000000,"A level created by RobTop.");
+if(L.rated)addBadge(b,"RATED",150000000,"This level has an official rating.");
+if(L.featured)addBadge(b,"FEATURED",199999999,"This level is featured.");
+if(L.epic)addBadge(b,"EPIC",250000000,"This level has an Epic rating.");
+if(L.legendary)addBadge(b,"LEGENDARY",250000000,"This level has a Legendary rating.");
+if(L.mythic)addBadge(b,"MYTHIC",500000000,"This level has a Mythic rating.");
+if(L.auto)addBadge(b,"AUTO!",250000000,"This level is rated Auto.");
+if(L.demon)addBadge(b,"DEMON",200000000,"This level is rated Demon.");
+if(!L.rated)addBadge(b,"RECENT TAB",100,"An unrated level.");
+
+if(L.length===0)addBadge(b,"TINY LEVEL",100,"A tiny level.");
+if(L.length===1)addBadge(b,"SHORT LEVEL",100,"A short level.");
+if(L.length===2)addBadge(b,"MEDIUM LEVEL",100,"A medium level.");
+if(L.length===3)addBadge(b,"LONG LEVEL",100,"A long level.");
+if(L.length===4)addBadge(b,"XL LEVEL",100,"An XL level.");
+if(L.platformer)addBadge(b,"PLATFORMER",2000,"A platformer level.");
+if(L.version===1)addBadge(b,"1.0s",45000,"A version 1.0 level.");
+if(L.version===22)addBadge(b,"2.2 GENERATION",100000000,"A version 2.2 level.");
+
+if(Number(id)%2===1)addBadge(b,"ODD ID",100,"The ID is odd.");
+else addBadge(b,"EVEN ID",100,"The ID is even.");
+if(id.endsWith("5"))addBadge(b,"ENDS IN 5",100,"The ID ends in 5.");
+if(id.endsWith("0"))addBadge(b,"ENDS IN 0",100,"The ID ends in 0.");
+if(id.endsWith("7"))addBadge(b,"ENDS IN 7",100,"The ID ends in 7.");
+if(id.endsWith("3"))addBadge(b,"ENDS IN 3",100,"The ID ends in 3.");
+if(id.endsWith("9"))addBadge(b,"ENDS IN 9",100,"The ID ends in 9.");
+if(id.startsWith("1"))addBadge(b,"FIRST DIGIT 1",100,"The ID starts with 1.");
+if(id.startsWith("2"))addBadge(b,"FIRST DIGIT 2",100,"The ID starts with 2.");
+if(id.startsWith("3"))addBadge(b,"FIRST DIGIT 3",100,"The ID starts with 3.");
+if(id.length===7)addBadge(b,"SEVEN DIGITS",500,"The ID has seven digits.");
+if(id.length===8)addBadge(b,"EIGHT DIGITS",1000,"The ID has eight digits.");
+if(new Set(id).size===1)addBadge(b,"REPEATING DIGITS",5000,"Every digit is the same.");
+if(digits.every((v,i)=>i===0||v>=digits[i-1]))addBadge(b,"ASCENDING",2000,"Digits never decrease.");
+if(digits.every((v,i)=>i===0||v<=digits[i-1]))addBadge(b,"DESCENDING",2000,"Digits never increase.");
+if(id===id.split("").reverse().join(""))addBadge(b,"PALINDROME",12000,"The ID reads the same backwards.");
+if(sum%3===0)addBadge(b,"DIVISIBLE BY THREE",1000,"The digit sum is divisible by 3.");
+if(sum%5===0)addBadge(b,"DIVISIBLE BY FIVE",1000,"The digit sum is divisible by 5.");
+if(sum%9===0)addBadge(b,"DIVISIBLE BY NINE",2000,"The digit sum is divisible by 9.");
+
+if(count(0)>=2)addBadge(b,"DOUBLE ZERO",1000,"Has at least two zeroes.");
+if(count(1)>=2)addBadge(b,"DOUBLE ONE",1000,"Has at least two ones.");
+if(count(2)>=2)addBadge(b,"DOUBLE TWO",1000,"Has at least two twos.");
+if(count(3)>=2)addBadge(b,"DOUBLE THREE",1000,"Has at least two threes.");
+if(count(4)>=2)addBadge(b,"DOUBLE FOUR",1000,"Has at least two fours.");
+if(count(5)>=2)addBadge(b,"DOUBLE FIVE",1000,"Has at least two fives.");
+if(count(6)>=2)addBadge(b,"DOUBLE SIX",1000,"Has at least two sixes.");
+if(count(7)>=2)addBadge(b,"DOUBLE SEVEN",1000,"Has at least two sevens.");
+if(count(8)>=2)addBadge(b,"DOUBLE EIGHT",1000,"Has at least two eights.");
+if(count(9)>=2)addBadge(b,"DOUBLE NINE",1000,"Has at least two nines.");
+
+const numeric=Number(id),sqrt=Math.sqrt(numeric);
+if(numeric>0&&Number.isInteger(sqrt))addBadge(b,"2ND POWER",50000,"A perfect square.");
+if(id.length>=5&&digits.every(v=>[2,3,5,7].includes(v)))addBadge(b,"PRIME DIGITS",18000,"Every digit is prime.");
+if(id.length>=4&&unique.size===id.length&&digits.slice().sort((a,c)=>a-c).every((v,i,a)=>i===0||v===a[i-1]+1))addBadge(b,"SCRAMBLE",22000,"Sorted digits form a consecutive run.");
+
+if(id.includes("666"))addBadge(b,"DEVIL",27000,"Contains 666.");
+if(id.includes("777"))addBadge(b,"JACKPOT",27000,"Contains 777.");
+if(id.includes("999"))addBadge(b,"JUICE WRLD",25900,"Contains 999.");
+if(id.includes("007"))addBadge(b,"SECRET AGENT",34600,"Contains 007.");
+if(id.includes("037"))addBadge(b,"LEO",34600,"Contains 037.");
+if(id.includes("747"))addBadge(b,"JUMBO JET",25700,"Contains 747.");
+if(id.includes("787"))addBadge(b,"JET 787",25700,"Contains 787.");
+if(id.includes("767"))addBadge(b,"JET 767",25700,"Contains 767.");
+if(id.includes("757"))addBadge(b,"JET 757",25700,"Contains 757.");
+if(id.includes("737"))addBadge(b,"JET 737",25700,"Contains 737.");
+if(id.includes("727"))addBadge(b,"WYSI",25700,"Contains 727.");
+
+const motifs=[
+["PLAYER 456","456"],["369","369"],["505","505"],["BOB","808"],
+["ERROR 404","404"],["LOL","707"],["ORIENTATION","101"],["240 FPS","240"],
+["BEE","338"],["BOO","800"],["BOTANIST","420"],["CALENDAR","365"],
+["E SLICE","271"],["EMERGENCY","911"],["FIBONACCI SLICE","112"],
+["FOREVER","224"],["MED CHECK","504"],["PERFECT GAME","300"],
+["PI SLICE","314"],["SPARTANS","117"],["DRASTIX","235"],["9 TO 5","925"],
+["APOGEE","405"],["COUNTDOWN","109876"],["CYCLIC","142857"],
+["LEET","1337"],["KAPREKAR","6174"],["NICE","69"],["MEANING","42"],
+["HELL","7734"],["LOSE","3507"],["SILVER RATIO","241421"],
+["PYTHAG","91625"],["UNIVERSAL ANSWER","424242"],
+["PERFECT VISION","2020"],["ORWELLIAN","1984"],
+["GROUNDHOG","365365"],["MAYDAY","911911"],["MOON DISTANCE","384400"],
+["I LOVE YOU","143"],["FULL CIRCLE","360"],["FULL DAY","86400"],
+["AROUND THE CLOCK","24"],["SIX SEVEN","67"],["EIGHTY SIX","86"],
+["GOLDEN ERA","2016"],["SUMMER BREAK","104"],["HI","14"],
+["EXACT 1987","1987"],["EXACT 2077","2077"],["EXACT 2099","2099"]
+];
+
+for(const [name,pattern] of motifs)if(id.includes(pattern))addBadge(b,name,25000,"Contains "+pattern+".");
+
+if(id.includes("80085"))addBadge(b,"80085",5000005,"Contains 80085.");
+if(id.includes("8008"))addBadge(b,"8008",333334,"Contains 8008.");
+if(id==="8008"||/^0*(8008)+$/.test(id))addBadge(b,"EXACT 8008",50000050,"Exact 8008 pattern.");
+if(id.includes("80008")||(id.match(/8008/g)||[]).length>1)addBadge(b,"SUPERBOOB",100000000,"Rare repeated 8008 pattern.");
+if(id==="17776")addBadge(b,"17776",100000100,"Exact 17776.");
+if(id==="55")addBadge(b,"KINGSSAMMELOTS MEME",2000,"Exact ID 55.");
+if(id==="92")addBadge(b,"VORTROX CURSE",5000,"Exact ID 92.");
+if(id==="333")addBadge(b,"TRIPLE SPIKE",1000,"Exact ID 333.");
+if(id==="999")addBadge(b,"NINE CIRCLES",1000,"Exact ID 999.");
+if(id==="676767")addBadge(b,"BRAINROT",500000,"Exact ID 676767.");
+if(id==="676741"||id==="674141")addBadge(b,"BRAINROT EMPEROR",5000000,"Exact brainrot number.");
+if(id==="420420")addBadge(b,"DOUBLE AFTERNOON",500000,"Exact ID 420420.");
+if(id==="666666")addBadge(b,"INFERNAL",500000,"Exact ID 666666.");
+if(id==="777777")addBadge(b,"JACKPOT SIX",5000000,"Exact ID 777777.");
+if(id==="696969")addBadge(b,"VERY VERY NICE",5000000,"Exact ID 696969.");
+if(id==="224224")addBadge(b,"FOREVER AND EVER",500000,"Exact ID 224224.");
+if(id==="747747")addBadge(b,"JUMBO JET SET",500000,"Exact ID 747747.");
+if(id==="711117")addBadge(b,"TRUE SPARTAN",500000,"Exact ID 711117.");
+if(id==="10565740")addBadge(b,"EXACT BLOODBATH",600000000,"Exact Bloodbath ID.");
+
+return b;
+}
+
+async function animateID(id){
+const el=$("idDisplay"),target=String(id),digits="0123456789";
+let locked="";
+el.textContent="";
+el.classList.add("rolling");
+
+for(let p=0;p<target.length;p++){
+for(let i=0;i<10+p*2;i++){
+el.textContent=locked+digits[Math.floor(Math.random()*10)]+"·".repeat(target.length-p-1);
+await new Promise(r=>setTimeout(r,35+p*8));
+}
+locked+=target[p];
+el.textContent=locked+"·".repeat(target.length-p-1);
+await new Promise(r=>setTimeout(r,120));
+}
+el.textContent=target;
+el.classList.remove("rolling");
+}
+
+async function countEP(target){
+const el=$("epTotal"),start=Number(el.dataset.value||0),diff=target-start;
+if(diff<=0){el.textContent=fmt(target)+" EP";el.dataset.value=target;return}
+let i=0;
+return new Promise(done=>{
+const t=setInterval(()=>{
+i++;
+el.textContent=fmt(start+diff*i/18)+" EP";
+if(i>=18){
+clearInterval(t);
+el.textContent=fmt(target)+" EP";
+el.dataset.value=target;
+done();
+}
+},20);
+});
+}
+
+async function reveal(badges){
+const list=$("badgeList");
+list.innerHTML="";
+$("badgeCount").textContent=badges.length+" badges";
+let ep=0;
+$("numberRarity").textContent="CALCULATING...";
+$("numberRarity").className="rarity";
+
+const ordered=[...badges].sort((a,b)=>a.ep-b.ep||a.name.localeCompare(b.name));
+
+for(const x of ordered){
+ep+=x.ep;
+const div=document.createElement("div");
+div.className="badge";
+div.innerHTML=`<div><strong>${esc(x.name)}</strong><small><span class="${rc[x.rarity]}">${esc(x.rarity)}</span> • ${esc(x.desc)}</small></div><div class="bep">+${fmt(x.ep)} EP</div>`;
+list.insertBefore(div,list.firstChild);
+await countEP(ep);
+tone(450,.06);
+await new Promise(r=>setTimeout(r,500));
+}
+
+const r=rollRarity(ep),box=$("numberRarity");
+box.textContent=r;
+box.className="rarity "+(rc[r]||"");
+tone(800,.18);
+await new Promise(r=>setTimeout(r,500));
+return ep;
+}
+
+async function getRandomLevel(){
+for(let i=0;i<25;i++){
+const id=String(Math.floor(Math.random()*MAX_ID)+1);
+$("levelMeta").textContent="Searching for a random level... "+(i+1)+"/25";
+
+try{
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),7000);
+let res;
+try{
+res=await fetch(API+"?id="+encodeURIComponent(id),{
+signal:controller.signal,
+cache:"no-store"
+});
+}finally{
+clearTimeout(timeout);
+}
+
+if(!res.ok)continue;
+const data=await res.json();
+if(data.error)continue;
+
+// New Worker returns level properties directly.
+// Older Worker returns {response: rawGDData}.
+const raw=data.response||data;
+const L=parseLevel(raw,id,data);
+if(L.name&&L.name!=="UNKNOWN LEVEL")return L;
+
+}catch(e){
+// Timeout/network/API failure: try the next random ID.
+}
+}
+
+throw new Error("API didn't return any levels after 25 tries. Check the Worker and try again.");
+}
+
+async function generate(){
+const btn=$("generateBtn");
+if(btn.disabled)return;
+btn.disabled=true;
+
+$("badgeList").innerHTML='<div class="small">Finding a random level...</div>';
+$("badgeCount").textContent="Searching";
+$("levelName").textContent="ROLLING...";
+$("levelMeta").textContent="Searching for a random Geometry Dash level (7-second request timeout)";
+$("idDisplay").textContent="∞";
+$("epTotal").textContent="0 EP";
+$("epTotal").dataset.value="0";
+$("numberRarity").textContent="ROLLING";
+$("numberRarity").className="rarity";
+
+try{
+const L=await getRandomLevel();
+const len=L.length===null?"Unknown":L.length==="PLAT"?"Platformer":["Tiny","Short","Medium","Long","XL"][L.length]||"Unknown";
+$("levelMeta").textContent="Rolling for a random level...";
+await animateID(L.id);
+$("levelName").textContent=L.name;
+$("levelMeta").textContent=`Creator: ${L.creator} • Difficulty: ${L.difficulty} • ID: ${L.id} • Length: ${len}`;
+
+const badges=getBadges(L);
+const total=await reveal(badges);
+
+collection.push({name:L.name,creator:L.creator,id:L.id,ep:total,badges:badges.length});
+renderStats();
+renderCollection();
+
+}catch(e){
+$("levelName").textContent="ROLL FAILED";
+$("levelMeta").textContent=e.message;
+$("badgeList").innerHTML='<div class="small">Try GENERATE again.</div>';
+$("badgeCount").textContent="No roll";
+}finally{
+btn.disabled=false;
+}
+}
+
+function renderStats(){
+$("colLevels").textContent=collection.length;
+$("colEP").textContent=fmt(collection.reduce((a,x)=>a+x.ep,0));
+$("colBadges").textContent=collection.reduce((a,x)=>a+x.badges,0);
+}
+
+function renderCollection(){
+const el=$("collectionList");
+if(!collection.length){
+el.innerHTML='<div class="small">No levels collected yet.</div>';
+return;
+}
+el.innerHTML=[...collection].reverse().map(x=>`<div class="collectionrow"><div><strong>${esc(x.name)}</strong><div class="small">Creator: ${esc(x.creator)} • ID ${esc(x.id)} • ${x.badges} badges</div></div><strong style="color:#ffd34e">${fmt(x.ep)} EP</strong></div>`).join("");
+}
+
+function fillTiers(){
+$("badgeTiers").innerHTML=badgeTiers.map(t=>`<div class="tierrow"><strong class="${rc[t[0]]}">${t[0]}</strong><span class="small">${fmt(t[1])} – ${t[2]===Infinity?"∞":fmt(t[2])} EP</span></div>`).join("");
+$("numberTiers").innerHTML=numberTiers.map(t=>`<div class="tierrow"><strong class="${rc[t[0]]}">${t[0]}</strong><span class="small">${fmt(t[1])} – ${fmt(t[2])} EP</span></div>`).join("");
+}
+
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));
+document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.tab));
+}));
+
+$("generateBtn").onclick=generate;
+
+$("autoBtn").onclick=()=>{
+autoRunning=!autoRunning;
+$("autoBtn").textContent=autoRunning?"AUTO: ON":"AUTO: OFF";
+$("autoStatus").textContent=autoRunning?"Auto roll running":"Auto roll off";
+if(autoRunning)autoLoop();
+};
+
+async function autoLoop(){
+while(autoRunning){
+if(!$("generateBtn").disabled)await generate();
+else await new Promise(r=>setTimeout(r,250));
+if(autoRunning)await new Promise(r=>setTimeout(r,500));
+}
+}
+
+$("clearCollection").onclick=()=>{
+if(!confirm("Clear your collection?"))return;
+collection=[];
+renderStats();
+renderCollection();
+};
+
+function setTheme(light){
+document.body.classList.toggle("light",light);
+$("themeBtn").textContent=light?"☾ DARK MODE":"☀ LIGHT MODE";
+try{
+localStorage.setItem("gd-infinite-theme",light?"light":"dark");
+}catch(e){}
+}
+
+$("themeBtn").onclick=()=>setTheme(!document.body.classList.contains("light"));
+
+try{
+setTheme(localStorage.getItem("gd-infinite-theme")==="light");
+}catch(e){
+setTheme(false);
+}
+
+fillTiers();
+renderStats();
+renderCollection();
+</script>
+</body>
+</html>
