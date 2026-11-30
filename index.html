@@ -35,7 +35,9 @@ main{max-width:850px;margin:auto;padding:10px 14px 45px}
 #difficultyEmoji{font-size:23px}
 #difficultyText{font-size:11px;letter-spacing:1px}
 #levelCreator{color:#aab0c2;font-size:12px}
-#rarity{display:inline-block;border:1px solid #aaa;padding:5px 15px;margin:10px;font-size:11px;font-weight:950;letter-spacing:2px;border-radius:7px}
+#rarity{display:inline-block;padding:6px 16px;margin:10px;font-size:11px;font-weight:1000;letter-spacing:2px;border-radius:7px;background:#242735;border:1px solid #656b7d;color:#cbd2e7}
+#rarity.robtop{background:linear-gradient(100deg,#59451b,#a88432);border-color:#e8c66b;color:#fff5d2;box-shadow:0 0 20px #e8c66b33}
+#rarity.unrated{background:#20232d;border-color:#555b6c;color:#aeb5c7}
 #levelDescription{color:#aab0c2;font-size:12px;white-space:pre-wrap}
 .testRow{display:flex;gap:8px;max-width:420px;margin:18px auto 0}
 input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radius:10px;padding:12px;color:white;font:inherit}
@@ -43,7 +45,21 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 #badgeArea{margin-top:22px;text-align:left}
 #badgeArea h3{text-align:center;font-size:13px;letter-spacing:2px}
 #totalEP{text-align:center;font-size:30px;font-weight:1000;margin:12px 0 20px;font-variant-numeric:tabular-nums;text-shadow:0 0 20px #fff3}
-#badgeList{height:390px;max-height:390px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+#badgeList{
+ height:390px;
+ max-height:390px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ display:flex;
+ flex-direction:column;
+ position:relative;
+ padding:2px 7px 2px 2px;
+ scrollbar-width:thin;
+ scrollbar-color:#777f96 #11131a;
+}
+#badgeList::-webkit-scrollbar{width:8px}
+#badgeList::-webkit-scrollbar-track{background:#11131a;border-radius:8px}
+#badgeList::-webkit-scrollbar-thumb{background:#777f96;border-radius:8px}
 .badge{position:relative;flex-shrink:0;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#171a24,#101119);border:1px solid #393d4d;border-radius:13px;padding:13px;margin:5px 0;opacity:0;transform:translateY(15px) scale(.97);transition:opacity .25s,transform .25s,border-color .25s;overflow:hidden}
 .badge.show{opacity:1;transform:translateY(0) scale(1);animation:badgePop .28s ease-out}
 @keyframes badgePop{0%{transform:translateY(12px) scale(.95)}70%{transform:translateY(-2px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
@@ -53,12 +69,12 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 .badgeInfo span{display:block;color:#a5a9b7;font-size:11px;line-height:1.4;margin-top:3px}
 .badgeEP{text-align:right;font-size:12px;font-weight:950;white-space:nowrap}
 .badgeMeta{display:flex;gap:6px;align-items:center;margin-top:7px}
-.tier{display:inline-block;font-size:9px;font-weight:1000;letter-spacing:1px;padding:4px 8px;border-radius:5px;background:#343746;color:#fff}
+.tier{display:inline-block!important;font-size:9px!important;font-weight:1000;letter-spacing:1px;padding:4px 8px;border-radius:5px;background:#343746;color:#fff!important;margin:0!important}
 .tier.GARBAGE{background:#343434}.tier.JUNK{background:#57504b}.tier.TRASH{background:#66504b}
 .tier.BASIC{background:#646a70}.tier.COMMON{background:#596b5b}.tier.UNCOMMON{background:#347b52}
 .tier.RARE{background:#286b9b}.tier.ANOMALY{background:#7546a4}
 .tier.MYTHIC{background:#9b4c38}.tier.CELESTIAL{background:#397f9b}
-.tier.ELITE{background:linear-gradient(90deg,#b07b28,#d5a842);color:#17100a}
+.tier.ELITE{background:linear-gradient(90deg,#b07b28,#e1b64d);color:#17100a!important}
 .tier.DIVINE{background:#8c7b29}.tier.GODLIKE{background:#a34e63}
 .tier.INFINITE{background:#6244a5}.tier.SINGULARITY{background:linear-gradient(90deg,#7545a9,#276b9a)}
 .badge.rarity-MYTHIC{border-color:#9b4c3877}
@@ -74,7 +90,16 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 #revealFlash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:10;background:radial-gradient(circle,#ffffff44,transparent 60%)}
 #revealFlash.flash{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:.8}100%{opacity:0}}
-@media(max-width:500px){.panel{padding:19px 11px}nav{gap:5px}nav button{padding:10px 12px;font-size:11px}#idDisplay{min-height:82px}#idDisplay.compact{min-height:54px}.badge{gap:8px;padding:10px}.badgeEP{font-size:10px}#badgeList{height:350px;max-height:350px}}
+@media(max-width:500px){
+ .panel{padding:19px 11px}
+ nav{gap:5px}
+ nav button{padding:10px 12px;font-size:11px}
+ #idDisplay{min-height:82px}
+ #idDisplay.compact{min-height:54px}
+ .badge{gap:8px;padding:10px}
+ .badgeEP{font-size:10px}
+ #badgeList{height:350px;max-height:350px}
+}
 </style>
 </head>
 <body>
@@ -107,7 +132,7 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 <div id="difficultyFace"><span id="difficultyEmoji">❔</span><span id="difficultyText">N/A</span></div>
 </div>
 <div id="levelCreator"></div>
-<div id="rarity"></div>
+<div id="rarity">UNRATED</div>
 <div id="levelDescription"></div>
 <div id="badgeArea"></div>
 </div>
@@ -174,7 +199,8 @@ const BADGE_CATALOG=[];
 
 function buildCatalog(){
  Object.entries(officialLevels).forEach(([id,data])=>{
-  register("EXACT "+data[0].toUpperCase(),"👑","The exact ID of RobTop's "+data[0]+".",5000000,l=>l.id===id);
+  const ep=id==="1"?400000000:5000000;
+  register("EXACT "+data[0].toUpperCase(),"👑","The exact ID of RobTop's "+data[0]+".",ep,l=>l.id===id);
  });
  register("EXACT BLOODBATH","🩸","The exact online ID of Bloodbath.",10000000,l=>l.id==="10565740");
  register("EVENT LEVEL","🎟️","Confirmed official Geometry Dash event level.",250000000,l=>l.event===true);
@@ -380,7 +406,7 @@ async function lookup(id){
  if(!result.response)return null;
  return parseLevel(result.response,key);
 }
-function getRarity(level){return level.robtop?"ROBTOP":"UNRATED";}
+function getRarity(level){return level.robtop?"ROBTOP OFFICIAL":"UNRATED";}
 function totalEP(badges){return badges.reduce((s,b)=>s+b.ep,0);}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
@@ -450,7 +476,7 @@ async function revealBadges(badges){
   await sleep(35);
   card.classList.add("show");flash();
   const next=running+b.ep;
-  await countTo(running,next,230);
+  await countTo(running,next,180);
   running=next;
   await sleep(35);
  }
@@ -466,7 +492,9 @@ async function displayLevel(level){
  document.getElementById("levelName").textContent=level.name;
  document.getElementById("levelCreator").textContent="CREATOR: "+(level.robtop?"RobTop":"ACCOUNT ID "+level.creatorID);
  showDifficulty(level.difficulty||"N/A");
- document.getElementById("rarity").textContent=getRarity(level);
+ const rarity=document.getElementById("rarity");
+ rarity.textContent=getRarity(level);
+ rarity.className=level.robtop?"robtop":"unrated";
  document.getElementById("levelDescription").textContent="LEVEL ID: "+level.id;
  const badges=getBadges(level);
  saveLevel(level,badges);
