@@ -171,7 +171,6 @@ function getBadges(level){
  const rated=stars>0||level.rated===true;
  const demon=!!level.demon,auto=!!level.auto;
  const difficulty=String(level.difficulty||"").toLowerCase();
- // Level-number and exact-number badges
  if(id==="1")addBadge(b,"THE ONE",1000000000,"Exact level ID 1.");
  if(id==="2")addBadge(b,"EXACT TWO",600000000,"Exact level ID 2.");
  if(id==="3")addBadge(b,"EXACT THREE",600000000,"Exact level ID 3.");
@@ -182,7 +181,6 @@ function getBadges(level){
  if(id==="8")addBadge(b,"EIGHT",500000,"Exact level ID 8.");
  if(id==="9")addBadge(b,"NINE",500000,"Exact level ID 9.");
  if(id==="10")addBadge(b,"EXACT TEN",600000000,"Exact level ID 10.");
- // RobTop official level IDs
  const robtop={
   "128":"Stereo Madness","129":"Back on Track","130":"Polargeist",
   "131":"Dry Out","132":"Base After Base","133":"Can't Let Go",
@@ -197,7 +195,6 @@ function getBadges(level){
   addBadge(b,"EXACT "+robtop[id].toUpperCase(),600000000,"Exact official RobTop level.");
  }
  if(id==="10565740")addBadge(b,"EXACT BLOODBATH",600000000,"The exact Bloodbath level ID.");
- // Rating badges
  if(rated)addBadge(b,"RATED",150000000,"This level has a star rating.");
  else addBadge(b,"RECENT TAB",100,"Unrated level.");
  if(level.featured)addBadge(b,"FEATURED",199999999,"Featured level.");
@@ -212,12 +209,10 @@ function getBadges(level){
  if(level.demonList)addBadge(b,"DEMON LIST",550000000,"Listed on the Demon List.");
  if(level.top1)addBadge(b,"TOP 1",600000000,"A verified Demon List top 1.");
  if(level.version&&Number(level.version)<=19)addBadge(b,"1.0s",45000,"Created in an early 1.0–1.9 update.");
- // Face badges: standard non-demon/non-auto difficulties only
  if(!demon&&!auto){
   const faces=["easy","normal","hard","harder","insane"];
   if(faces.includes(difficulty))addBadge(b,"FACE!",500,"Difficulty face: "+difficulty+".");
  }
- // Number patterns
  if(id.includes("80085"))addBadge(b,"80085",5000005,"Contains 80085.");
  if(id.includes("8008"))addBadge(b,"8008",333334,"Contains 8008.");
  if(id==="8008"||/^0*(8008)+$/.test(id))addBadge(b,"EXACT 8008",50000050,"An exact 8008 pattern.");
@@ -271,7 +266,6 @@ function getBadges(level){
  if(id==="21")addBadge(b,"EXACT 21",500000,"Exact ID 21.");
  if(id==="369")addBadge(b,"EXACT 369",500000,"Exact ID 369.");
  if(id==="420")addBadge(b,"BOTANIST",500000,"Exact ID 420.");
- if(id==="1337")addBadge(b,"LEET",500000,"Exact ID 1337.");
  if(id==="235")addBadge(b,"DRASTIX",500000,"Exact ID 235.");
  if(id==="3507")addBadge(b,"LOSE",500000,"Exact ID 3507.");
  if(id==="925")addBadge(b,"JOB",500000,"Exact ID 925.");
@@ -288,7 +282,6 @@ function getBadges(level){
  if(id==="2016")addBadge(b,"GOLDEN ERA",500000,"Exact ID 2016.");
  if(id==="405696")addBadge(b,"APOGEE",500000,"Exact ID 405696.");
  if(id==="852655")addBadge(b,"EXACT 852655",500000,"Exact ID 852655.");
- // General patterns
  if(id.length>=3&&/^(\d)\1+$/.test(id))addBadge(b,"TRIPLE THREAT",50000,"All digits are identical.");
  if(id.length>=4&&id===id.split("").reverse().join(""))addBadge(b,"PALINDROME",10000,"The ID reads the same backwards.");
  if(id.length>=3&&/0123|1234|2345|3456|4567|5678|6789/.test(id))addBadge(b,"COUNTING UP",10000,"Contains consecutive ascending digits.");
@@ -315,7 +308,6 @@ function getBadges(level){
  if(id.length>=4&&Number(id)%5===0)addBadge(b,"DIVISIBLE BY 5",1000,"The ID is divisible by 5.");
  if(id.length>=4&&Number(id)%10===0)addBadge(b,"ENDS IN ZERO",1000,"The ID ends in zero.");
  if(id.length>=5&&id.split("").reduce((s,d)=>s+Number(d),0)===id.length*9)addBadge(b,"NINE SUM",10000,"Every digit is a nine.");
- // Guaranteed minimum badges
  if(b.length<5){
   addBadge(b,"LEVEL FINDER",1000,"A level has been discovered.");
   addBadge(b,"ROLLING IN",1000,"You rolled this level.");
