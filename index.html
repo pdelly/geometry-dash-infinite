@@ -29,7 +29,11 @@ main{max-width:850px;margin:auto;padding:10px 14px 45px}
 #autoButton{margin:5px}
 #status{color:#aab0c2;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:14px;min-height:18px}
 #levelInfo{position:relative;margin-top:25px;padding-top:20px;border-top:1px solid #343746;line-height:1.8}
+.levelTitleRow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 #levelName{font-size:clamp(23px,5vw,35px);font-weight:1000}
+#difficultyFace{display:inline-flex;align-items:center;gap:7px;background:#08090d;border:1px solid #45495a;border-radius:12px;padding:5px 12px;font-size:14px;font-weight:950;line-height:1.5}
+#difficultyEmoji{font-size:23px}
+#difficultyText{font-size:11px;letter-spacing:1px}
 #levelCreator{color:#aab0c2;font-size:12px}
 #rarity{display:inline-block;border:1px solid #aaa;padding:5px 15px;margin:10px;font-size:11px;font-weight:950;letter-spacing:2px;border-radius:7px}
 #levelDescription{color:#aab0c2;font-size:12px;white-space:pre-wrap}
@@ -39,25 +43,27 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 #badgeArea{margin-top:22px;text-align:left}
 #badgeArea h3{text-align:center;font-size:13px;letter-spacing:2px}
 #totalEP{text-align:center;font-size:30px;font-weight:1000;margin:12px 0 20px;font-variant-numeric:tabular-nums;text-shadow:0 0 20px #fff3}
-.badge{position:relative;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#171a24,#101119);border:1px solid #393d4d;border-radius:13px;padding:13px;margin:10px 0;opacity:0;transform:translateY(15px) scale(.97);transition:opacity .35s,transform .35s,border-color .35s;overflow:hidden}
-.badge.show{opacity:1;transform:translateY(0) scale(1);animation:badgePop .4s ease-out}
+#badgeList{height:390px;max-height:390px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.badge{position:relative;flex-shrink:0;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#171a24,#101119);border:1px solid #393d4d;border-radius:13px;padding:13px;margin:5px 0;opacity:0;transform:translateY(15px) scale(.97);transition:opacity .25s,transform .25s,border-color .25s;overflow:hidden}
+.badge.show{opacity:1;transform:translateY(0) scale(1);animation:badgePop .28s ease-out}
 @keyframes badgePop{0%{transform:translateY(12px) scale(.95)}70%{transform:translateY(-2px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
 .badgeEmoji{font-size:27px;width:38px;text-align:center}
 .badgeInfo{flex:1;min-width:0}
 .badgeInfo strong{display:block;font-size:13px;letter-spacing:.4px}
 .badgeInfo span{display:block;color:#a5a9b7;font-size:11px;line-height:1.4;margin-top:3px}
 .badgeEP{text-align:right;font-size:12px;font-weight:950;white-space:nowrap}
-.badgeMeta{display:flex;gap:6px;align-items:center;margin-top:5px}
-.tier{font-size:9px;font-weight:1000;letter-spacing:1px;padding:3px 7px;border-radius:5px;background:#343746;color:#fff}
+.badgeMeta{display:flex;gap:6px;align-items:center;margin-top:7px}
+.tier{display:inline-block;font-size:9px;font-weight:1000;letter-spacing:1px;padding:4px 8px;border-radius:5px;background:#343746;color:#fff}
 .tier.GARBAGE{background:#343434}.tier.JUNK{background:#57504b}.tier.TRASH{background:#66504b}
 .tier.BASIC{background:#646a70}.tier.COMMON{background:#596b5b}.tier.UNCOMMON{background:#347b52}
-.tier.RARE{background:#286b9b}.tier.EPIC{background:#7546a4}.tier.ANOMALY{background:#a04c86}
-.tier.MYTHIC{background:#9b4c38}.tier.ELITE{background:#b07b28}.tier.CELESTIAL{background:#397f9b}
-.tier.EXOTIC{background:#367e75}.tier.DIVINE{background:#8c7b29}.tier.GODLIKE{background:#a34e63}
+.tier.RARE{background:#286b9b}.tier.ANOMALY{background:#7546a4}
+.tier.MYTHIC{background:#9b4c38}.tier.CELESTIAL{background:#397f9b}
+.tier.ELITE{background:linear-gradient(90deg,#b07b28,#d5a842);color:#17100a}
+.tier.DIVINE{background:#8c7b29}.tier.GODLIKE{background:#a34e63}
 .tier.INFINITE{background:#6244a5}.tier.SINGULARITY{background:linear-gradient(90deg,#7545a9,#276b9a)}
 .badge.rarity-MYTHIC{border-color:#9b4c3877}
-.badge.rarity-ELITE{border-color:#b07b2877}
 .badge.rarity-CELESTIAL{border-color:#397f9a99}
+.badge.rarity-ELITE{border-color:#d5a842;box-shadow:0 0 15px #d5a84222}
 .badge.rarity-DIVINE{border-color:#c1a64c}
 .badge.rarity-GODLIKE{border-color:#a34e63}
 .badge.rarity-INFINITE{border-color:#8056d1;box-shadow:0 0 18px #8056d122}
@@ -66,9 +72,9 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 .collectionItem span{color:#a5a9b7;font-size:11px}
 .hidden{display:none!important}
 #revealFlash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:10;background:radial-gradient(circle,#ffffff44,transparent 60%)}
-#revealFlash.flash{animation:flash .45s ease-out}
+#revealFlash.flash{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:.8}100%{opacity:0}}
-@media(max-width:500px){.panel{padding:19px 11px}nav{gap:5px}nav button{padding:10px 12px;font-size:11px}#idDisplay{min-height:82px}#idDisplay.compact{min-height:54px}.badge{gap:8px;padding:10px}.badgeEP{font-size:10px}}
+@media(max-width:500px){.panel{padding:19px 11px}nav{gap:5px}nav button{padding:10px 12px;font-size:11px}#idDisplay{min-height:82px}#idDisplay.compact{min-height:54px}.badge{gap:8px;padding:10px}.badgeEP{font-size:10px}#badgeList{height:350px;max-height:350px}}
 </style>
 </head>
 <body>
@@ -96,7 +102,10 @@ input{min-width:0;flex:1;background:#08090d;border:1px solid #45495a;border-radi
 </div>
 <div id="status">READY TO ROLL</div>
 <div id="levelInfo">
+<div class="levelTitleRow">
 <div id="levelName">READY</div>
+<div id="difficultyFace"><span id="difficultyEmoji">❔</span><span id="difficultyText">N/A</span></div>
+</div>
 <div id="levelCreator"></div>
 <div id="rarity"></div>
 <div id="levelDescription"></div>
@@ -121,24 +130,27 @@ let collection=[];
 try{collection=JSON.parse(localStorage.getItem("gdi_collection")||"[]");if(!Array.isArray(collection))collection=[];}catch{collection=[];}
 
 const officialLevels={
-"1":["Stereo Madness",1],"2":["Back on Track",2],"3":["Polargeist",3],
-"4":["Dry Out",4],"5":["Base After Base",5],"6":["Can't Let Go",6],
-"7":["Jumper",7],"8":["Time Machine",8],"9":["Cycles",9],
-"10":["xStep",10],"11":["Clutterfunk",11],"12":["Theory of Everything",12],
-"13":["Electroman Adventures",10],"14":["Clubstep",14],"15":["Electrodynamix",12],
-"16":["Hexagon Force",12],"17":["Blast Processing",10],
-"18":["Theory of Everything 2",14],"19":["Geometrical Dominator",10],
-"20":["Deadlocked",15],"21":["Fingerdash",12],"22":["Dash",12]
+"1":["Stereo Madness","Easy"],"2":["Back on Track","Easy"],
+"3":["Polargeist","Normal"],"4":["Dry Out","Normal"],
+"5":["Base After Base","Hard"],"6":["Can't Let Go","Hard"],
+"7":["Jumper","Harder"],"8":["Time Machine","Harder"],
+"9":["Cycles","Harder"],"10":["xStep","Insane"],
+"11":["Clutterfunk","Insane"],"12":["Theory of Everything","Insane"],
+"13":["Electroman Adventures","Insane"],"14":["Clubstep","Easy Demon"],
+"15":["Electrodynamix","Insane"],"16":["Hexagon Force","Insane"],
+"17":["Blast Processing","Hard"],"18":["Theory of Everything 2","Easy Demon"],
+"19":["Geometrical Dominator","Hard"],"20":["Deadlocked","Easy Demon"],
+"21":["Fingerdash","Insane"],"22":["Dash","Insane"]
 };
 
 const TIER_RANGES=[
 ["GARBAGE",500,599],["JUNK",600,699],["TRASH",700,799],
 ["BASIC",800,999],["COMMON",1000,10000],["UNCOMMON",10001,24999],
-["RARE",25000,99999],["EPIC",100000,499999],["ANOMALY",500000,999999],
-["MYTHIC",1000000,2999999],["ELITE",3000000,9999999],
-["CELESTIAL",10000000,24999999],["EXOTIC",25000000,99999999],
-["DIVINE",100000000,149999999],["GODLIKE",150000000,249999999],
-["INFINITE",250000000,399999999],["SINGULARITY",400000000,500000000]
+["RARE",25000,99999],["ANOMALY",100000,999999],
+["MYTHIC",1000000,2999999],["CELESTIAL",3000000,24999999],
+["ELITE",25000000,99999999],["DIVINE",100000000,149999999],
+["GODLIKE",150000000,249999999],["INFINITE",250000000,399999999],
+["SINGULARITY",400000000,500000000]
 ];
 function tierForEP(ep){
  for(const t of TIER_RANGES)if(ep>=t[1]&&ep<=t[2])return t[0];
@@ -174,7 +186,7 @@ function buildCatalog(){
  register("DIGIT SUM","➕","The digits of this ID have been added together.",500,l=>digitSum(l.id)>=1);
 
  for(let n=1;n<=9;n++){
-  register(n+" DIGIT ID","🔢","The ID contains exactly "+n+" digits.",n===9?500:2500,l=>l.id.length===n);
+  register(n+" DIGIT ID","🔢","The ID contains exactly "+n+" digits.",n===9?5000:2500,l=>l.id.length===n);
  }
  const repeatNames=["PAIR","TRIPLE","QUAD","PENTA","HEXA","HEPTA","OCTA","NONA","DECA"];
  for(let n=2;n<=10;n++){
@@ -182,7 +194,7 @@ function buildCatalog(){
    l=>Object.values(countDigits(l.id)).some(v=>v>=n));
  }
  for(let n=1;n<=9;n++){
-  register(n+" UNIQUE DIGITS","🧬","Exactly "+n+" different digits appear.",n>=8?5000000:n>=6?100000:n>=4?5000:1000,
+  register(n+" UNIQUE DIGITS","🧬","Exactly "+n+" different digits appear.",n===9?75000000:n>=7?100000:n>=4?5000:1000,
    l=>new Set(l.id).size===n);
  }
  for(let d=0;d<=9;d++){
@@ -248,7 +260,7 @@ function buildCatalog(){
  ["CENTER SEVEN",l=>l.id[Math.floor(l.id.length/2)]==="7"],
  ["REPEATED HALVES",l=>l.id.length%2===0&&l.id.slice(0,l.id.length/2)===l.id.slice(l.id.length/2)]
  ];
- patterns.forEach(([name,fn])=>register(name,"🧩","A special arrangement of digits.",25000,l=>fn(l)));
+ patterns.forEach(([name,fn])=>register(name,"🧩","A special arrangement of digits.",name==="ALL DIFFERENT"?75000000:25000,l=>fn(l)));
 
  for(let d=0;d<=9;d++){
   for(let n=1;n<=4;n++){
@@ -285,21 +297,54 @@ function getBadges(level){
   try{if(b.condition(level))badges.push({...b});}catch(e){}
  }
  if(level.robtop){
-  badges.push({name:"ROBTOP",emoji:"👑",description:"Official main level created by RobTop.",ep:5000000,tier:"ELITE"});
-  badges.push({name:"OFFICIAL LEVEL",emoji:"🏛️",description:"One of Geometry Dash's official main levels.",ep:1000000,tier:"MYTHIC"});
+  badges.push({name:"ROBTOP",emoji:"👑",description:"Official main level created by RobTop.",ep:5000000,tier:tierForEP(5000000)});
+  badges.push({name:"OFFICIAL LEVEL",emoji:"🏛️",description:"One of Geometry Dash's official main levels.",ep:1000000,tier:tierForEP(1000000)});
  }
  const fallback=[
   ["LEVEL VERIFIED","✅","The level's details were successfully retrieved.",500],
   ["ID CHECKED","🆔","The level ID passed the validity check.",500],
   ["NUMBER TRACKER","📊","The level's number has been recorded.",500],
   ["DIGIT COUNTED","🔢","Every digit in the level ID was counted.",500],
-  ["GD INFINITE FIND","🌐","A level was discovered in GD INFINITE.",500]
+  ["GD INFINITE FIND","🌐","A level was discovered in GD INFINITE.",500],
+  ["LEVEL LOGGED","📚","This level has been added to the records.",500],
+  ["NUMBER FOUND","🔎","The level's number was successfully found.",500],
+  ["DIGIT PROFILE","🧮","A profile was made from the level ID.",500],
+  ["LEVEL INDEXED","📌","The level has been indexed.",500],
+  ["DATABASE ENTRY","💾","The level has a database entry.",500],
+  ["ID CONFIRMED","☑️","The level ID was confirmed.",500],
+  ["LEVEL SCANNED","📡","The level was scanned successfully.",500],
+  ["NUMBER SAVED","💿","The level number was saved.",500],
+  ["GD ARCHIVE","🗃️","The level was added to the GD archive.",500],
+  ["DISCOVERY LOG","📖","The discovery was added to the log.",500]
  ];
  for(const b of fallback){
-  if(badges.length>=5)break;
-  if(!badges.some(x=>x.name===b[0]))badges.push({name:b[0],emoji:b[1],description:b[2],ep:b[3],tier:"GARBAGE"});
+  if(badges.length>=15)break;
+  if(!badges.some(x=>x.name===b[0]))badges.push({name:b[0],emoji:b[1],description:b[2],ep:b[3],tier:tierForEP(b[3])});
  }
  return badges.filter((b,i,a)=>a.findIndex(x=>x.name===b.name)===i);
+}
+
+function getDifficultyName(f){
+ const auto=String(f["25"]||"")==="1";
+ const denominator=Number(f["8"]||0);
+ const numerator=Number(f["9"]||0);
+ const demon=String(f["17"]||"")==="1";
+ const demonDiff=Number(f["43"]||0);
+ if(auto)return "Auto";
+ if(demon){
+  return ({3:"Easy Demon",4:"Medium Demon",0:"Hard Demon",5:"Insane Demon",6:"Extreme Demon"})[demonDiff]||"Demon";
+ }
+ if(denominator===0)return "N/A";
+ return ({10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[numerator]||"N/A";
+}
+const difficultyIcons={
+"N/A":"❔","Auto":"🤖","Easy":"🙂","Normal":"😐","Hard":"😠",
+"Harder":"😤","Insane":"😵","Easy Demon":"😈","Medium Demon":"👿",
+"Hard Demon":"👹","Insane Demon":"🔥","Extreme Demon":"💀","Demon":"😈"
+};
+function showDifficulty(name){
+ document.getElementById("difficultyText").textContent=name;
+ document.getElementById("difficultyEmoji").textContent=difficultyIcons[name]||"❔";
 }
 
 function parseLevel(raw,id){
@@ -311,25 +356,20 @@ function parseLevel(raw,id){
  if(!f["2"])return null;
  return {
   id:String(id),name:f["2"],creatorID:f["6"]||"Unknown",
-  downloads:Number(f["10"]||0),
-  likes:Number(f["14"]||0),
-  length:Number(f["15"]||0),
-  version:Number(f["5"]||0),
-  coins:Number(f["37"]||0),
-  verifiedCoins:String(f["38"]||"")==="1",
-  twoPlayer:String(f["31"]||"")==="1",
-  objects:Number(f["45"]||0),
-  dailyNumber:Number(f["41"]||0),
-  gauntlet:String(f["44"]||"")==="1",
-  event:false,
-  robtop:false
+  difficulty:getDifficultyName(f),
+  downloads:Number(f["10"]||0),likes:Number(f["14"]||0),
+  length:Number(f["15"]||0),version:Number(f["5"]||0),
+  coins:Number(f["37"]||0),verifiedCoins:String(f["38"]||"")==="1",
+  twoPlayer:String(f["31"]||"")==="1",objects:Number(f["45"]||0),
+  dailyNumber:Number(f["41"]||0),gauntlet:String(f["44"]||"")==="1",
+  event:false,robtop:false
  };
 }
 async function lookup(id){
  const key=String(id);
  if(officialLevels[key]){
   const data=officialLevels[key];
-  return {id:key,name:data[0],creatorID:"RobTop",
+  return {id:key,name:data[0],creatorID:"RobTop",difficulty:data[1],
    downloads:0,likes:0,length:0,version:0,coins:0,verifiedCoins:false,
    twoPlayer:false,objects:0,dailyNumber:0,gauntlet:false,event:false,robtop:true};
  }
@@ -340,9 +380,7 @@ async function lookup(id){
  if(!result.response)return null;
  return parseLevel(result.response,key);
 }
-function getRarity(level){
- return level.robtop ? "ROBTOP" : "UNRATED";
-}
+function getRarity(level){return level.robtop?"ROBTOP":"UNRATED";}
 function totalEP(badges){return badges.reduce((s,b)=>s+b.ep,0);}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
@@ -370,11 +408,11 @@ async function animateID(target){
   slots[i].style.transition="transform .22s cubic-bezier(.2,.8,.2,1)";
   slots[i].style.transform=`translateY(-${digits[i]*1.25}em)`;
   document.getElementById("status").textContent="LOCKING DIGIT "+(i+1)+" / 9";
-  await sleep(280);
+  await sleep(230);
  }
  clearInterval(spin);
  document.getElementById("idDisplay").classList.add("compact");
- await sleep(400);
+ await sleep(350);
 }
 function flash(){
  const el=document.getElementById("revealFlash");
@@ -396,7 +434,7 @@ async function revealBadges(badges){
  area.innerHTML="<h3>🏆 BADGES UNLOCKED</h3><div id='totalEP'>0 EP</div><div id='badgeList'></div>";
  const list=document.getElementById("badgeList");
  let running=0;
- badges.sort((a,b)=>b.ep-a.ep);
+ badges.sort((a,b)=>a.ep-b.ep);
  for(const b of badges){
   const card=document.createElement("div");
   card.className="badge rarity-"+b.tier;
@@ -405,22 +443,21 @@ async function revealBadges(badges){
    <div class="badgeInfo">
     <strong>${escapeHTML(b.name)}</strong>
     <span>${escapeHTML(b.description)}</span>
-    <div class="badgeMeta"><span class="tier ${b.tier}">${b.tier}</span></div>
+    <div class="badgeMeta"><span class="tier ${b.tier}">${b.tier} • ${b.ep.toLocaleString()} EP</span></div>
    </div>
    <div class="badgeEP">+${b.ep.toLocaleString()} EP</div>`;
-  list.appendChild(card);
-  await sleep(90);
+  list.prepend(card);
+  await sleep(35);
   card.classList.add("show");flash();
-  await sleep(220);
   const next=running+b.ep;
-  await countTo(running,next,Math.min(850,350+Math.log10(b.ep+1)*80));
+  await countTo(running,next,230);
   running=next;
-  await sleep(120);
+  await sleep(35);
  }
 }
 function saveLevel(level,badges){
  const item={id:level.id,name:level.name,creatorID:level.creatorID,
-  rarity:getRarity(level),ep:totalEP(badges),badges:badges.map(b=>b.name)};
+  rarity:getRarity(level),difficulty:level.difficulty,ep:totalEP(badges),badges:badges.map(b=>b.name)};
  const i=collection.findIndex(x=>String(x.id)===String(level.id));
  if(i>=0)collection[i]=item;else collection.unshift(item);
  localStorage.setItem("gdi_collection",JSON.stringify(collection));
@@ -428,6 +465,7 @@ function saveLevel(level,badges){
 async function displayLevel(level){
  document.getElementById("levelName").textContent=level.name;
  document.getElementById("levelCreator").textContent="CREATOR: "+(level.robtop?"RobTop":"ACCOUNT ID "+level.creatorID);
+ showDifficulty(level.difficulty||"N/A");
  document.getElementById("rarity").textContent=getRarity(level);
  document.getElementById("levelDescription").textContent="LEVEL ID: "+level.id;
  const badges=getBadges(level);
@@ -505,7 +543,7 @@ function renderCollection(){
  if(!collection.length){list.textContent="NO LEVELS COLLECTED YET";return;}
  list.innerHTML=collection.map(x=>`<div class="collectionItem">
  <strong>${escapeHTML(x.name)}</strong><br>
- <span>ID: ${escapeHTML(x.id)} | ${escapeHTML(x.rarity)} | ${(x.ep||0).toLocaleString()} EP</span><br>
+ <span>ID: ${escapeHTML(x.id)} | ${escapeHTML(x.difficulty||"N/A")} | ${escapeHTML(x.rarity)} | ${(x.ep||0).toLocaleString()} EP</span><br>
  <span>${(x.badges||[]).map(escapeHTML).join(" • ")}</span></div>`).join("");
 }
 function renderStats(){
