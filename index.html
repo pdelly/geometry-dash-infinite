@@ -7,16 +7,8 @@
 <title>GD INFINITE</title>
 <style>
 *{box-sizing:border-box}
-:root{
---bg:#f4f5f8;--panel:#fff;--panel2:#f7f8fb;
---border:#e0e3e9;--text:#172033;--muted:#929bad;
---button:#edf0f5;--shadow:0 3px 12px #1720330a;
-}
-body.dark{
---bg:#090b12;--panel:#121622;--panel2:#191f2d;
---border:#293247;--text:#f2f5ff;--muted:#929db2;
---button:#20283a;--shadow:0 3px 15px #0003;
-}
+:root{--bg:#f4f5f8;--panel:#fff;--panel2:#f7f8fb;--border:#e0e3e9;--text:#172033;--muted:#929bad;--button:#edf0f5;--shadow:0 3px 12px #1720330a}
+body.dark{--bg:#090b12;--panel:#121622;--panel2:#191f2d;--border:#293247;--text:#f2f5ff;--muted:#929db2;--button:#20283a;--shadow:0 3px 15px #0003}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
 button{cursor:pointer;font-weight:bold;color:var(--text);font-family:inherit}
 header{max-width:850px;margin:auto;padding:20px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -93,13 +85,11 @@ header{padding-top:14px}.logo{font-size:23px}
  </div>
  <button class="secondary" id="themeBtn">☾ DARK</button>
 </header>
-
 <nav>
  <button class="tab active" data-tab="roll">ROLL</button>
  <button class="tab" data-tab="collection">COLLECTION</button>
  <button class="tab" data-tab="badges">BADGES</button>
 </nav>
-
 <main>
 <section id="roll" class="page">
  <div class="panel center">
@@ -109,26 +99,20 @@ header{padding-top:14px}.logo{font-size:23px}
   <div><span id="numberRarity" class="rarity">AWAITING ROLL</span></div>
   <div class="small" style="margin-top:12px">TOTAL EXPERIENCE POINTS</div>
   <div class="ep" id="epTotal">0 EP</div>
-  <div class="generatewrap">
-   <button class="generate" id="generateBtn">GENERATE</button>
-  </div>
+  <div class="generatewrap"><button class="generate" id="generateBtn">GENERATE</button></div>
   <div class="row">
    <button class="secondary" id="autoBtn">AUTO: OFF</button>
    <span class="small" id="autoStatus">Auto roll off</span>
   </div>
  </div>
-
  <div class="panel">
   <div class="badge-heading">
    <h2>🏅 BADGE BREAKDOWN</h2>
    <span class="small" id="badgeCount">0 badges</span>
   </div>
-  <div class="badges" id="badgeList">
-   <div class="small">Press GENERATE to roll.</div>
-  </div>
+  <div class="badges" id="badgeList"><div class="small">Press GENERATE to roll.</div></div>
  </div>
 </section>
-
 <section id="collection" class="page hidden">
  <div class="panel">
   <div class="row" style="margin-bottom:13px">
@@ -143,7 +127,6 @@ header{padding-top:14px}.logo{font-size:23px}
   <div id="collectionList" style="margin-top:12px"></div>
  </div>
 </section>
-
 <section id="badges" class="page hidden">
  <div class="panel"><h2>BADGE RARITIES</h2><div id="badgeTiers"></div></div>
  <div class="panel"><h2>ROLL RARITIES</h2><div id="numberTiers"></div></div>
@@ -153,25 +136,18 @@ header{padding-top:14px}.logo{font-size:23px}
 </section>
 </main>
 <footer>GD INFINITE • GEOMETRY DASH FAN PROJECT</footer>
-
 <script>
-const API="https://gd-infinite-api.paulsscratchacount.workers.dev/";
+const GDBROWSER_API="https://gdbrowser.com/api/level/";
 const MAX_ID=15000000,$=id=>document.getElementById(id);
 let autoRunning=false,collection=[],audioCtx=null;
 
 const badgeTiers=[
-["COMMON",2333,8654],
-["UNCOMMON",8655,20000],
-["RARE",20001,49999],
-["EPIC",50000,99999],
-["ANOMALY",100000,499999],
-["MYTHIC",500000,999999],
-["ELITE",1000000,2999999],
-["CELESTIAL",3000000,9999999],
-["EXOTIC",10000000,99999999],
-["LEGENDARY",100000000,199999999],
-["DIVINE",200000000,399999999],
-["GODLIKE",400000000,599999999],
+["COMMON",2333,8654],["UNCOMMON",8655,20000],
+["RARE",20001,49999],["EPIC",50000,99999],
+["ANOMALY",100000,499999],["MYTHIC",500000,999999],
+["ELITE",1000000,2999999],["CELESTIAL",3000000,9999999],
+["EXOTIC",10000000,99999999],["LEGENDARY",100000000,199999999],
+["DIVINE",200000000,399999999],["GODLIKE",400000000,599999999],
 ["INFINITE",600000000,Infinity]
 ];
 
@@ -212,15 +188,10 @@ return String(s??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
-function badgeRarity(ep){
-return [...badgeTiers].reverse().find(t=>ep>=t[1])?.[0]||"COMMON";
-}
-function rollRarity(ep){
-return [...numberTiers].reverse().find(t=>ep>=t[1])?.[0]||"GARBAGE";
-}
+function badgeRarity(ep){return [...badgeTiers].reverse().find(t=>ep>=t[1])?.[0]||"COMMON";}
+function rollRarity(ep){return [...numberTiers].reverse().find(t=>ep>=t[1])?.[0]||"GARBAGE";}
 function addBadge(a,n,e,d=""){
-if(!a.some(x=>x.name===n))
-a.push({name:n,ep:e,rarity:badgeRarity(e),desc:d});
+if(!a.some(x=>x.name===n))a.push({name:n,ep:e,rarity:badgeRarity(e),desc:d});
 }
 function tone(freq=500,duration=.08){
 try{
@@ -238,6 +209,7 @@ const f=String(raw).split(":"),d={};
 for(let i=0;i+1<f.length;i+=2)if(/^\d+$/.test(f[i]))d[f[i]]=f[i+1];
 return d;
 }
+
 function parseLevel(raw,id,x={}){
 if(raw&&typeof raw==="object")x=raw;
 const d=typeof raw==="string"?parseRaw(raw):{};
@@ -245,18 +217,26 @@ const name=String(d["2"]||x.name||"UNKNOWN LEVEL").trim();
 const creator=x.creatorName||x.author||x.creator||"";
 const stars=Number(d["18"]||x.stars||0);
 const featureScore=Number(d["19"]||x.featured||0);
-const demon=d["17"]==="1"||x.demon===true||String(x.difficulty||"").toLowerCase().includes("demon");
-const auto=x.auto===true;
+const difficultyText=String(x.difficulty||"").toLowerCase();
+const demon=d["17"]==="1"||x.demon===true||difficultyText.includes("demon");
+const auto=x.auto===true||difficultyText==="auto";
 const diff=Number(d["9"]||0);
 let difficulty=x.difficultyName||x.difficulty||"N/A";
 if(typeof difficulty==="number")difficulty=({0:"N/A",10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[difficulty]||"N/A";
-if(demon)difficulty="Demon";
+if(demon&&!difficultyText.includes("extreme"))difficulty=x.difficulty||"Demon";
 else if(auto)difficulty="Auto";
 else if(!x.difficultyName&&!x.difficulty)difficulty=({10:"Easy",20:"Normal",30:"Hard",40:"Harder",50:"Insane"})[diff]||"N/A";
-let length=Number(d["15"]||x.length);
+
+let length;
+if(typeof x.length==="string"){
+length=({Tiny:0,Short:1,Medium:2,Long:3,XL:4})[x.length];
+}else{
+length=Number(d["15"]||x.length);
 if(!Number.isFinite(length))length=null;
+}
 const platformer=x.platformer===true||x.isPlatformer===true;
 if(platformer)length="PLAT";
+
 return{
 id:String(id),name:name||"UNKNOWN LEVEL",
 creator:creator&&creator!=="-"?creator:"Unknown Creator",
@@ -466,20 +446,24 @@ await new Promise(r=>setTimeout(r,250));
 return ep;
 }
 
+/* GDBROWSER LOOKUP */
 async function getLevelDetails(id){
 const controller=new AbortController();
-const timeout=setTimeout(()=>controller.abort(),5000);
+const timeout=setTimeout(()=>controller.abort(),8000);
 try{
-const res=await fetch(API+"?id="+encodeURIComponent(id),{
+const res=await fetch(GDBROWSER_API+encodeURIComponent(id),{
 signal:controller.signal,cache:"no-store"
 });
 if(!res.ok)return null;
 const data=await res.json();
-const raw=data.response||data;
-const L=parseLevel(raw,id,data);
+const L=parseLevel(data,id,data);
 return L.name&&L.name!=="UNKNOWN LEVEL"?L:null;
-}catch(e){return null;}
-finally{clearTimeout(timeout);}
+}catch(e){
+console.error("GDBrowser lookup failed:",e);
+return null;
+}finally{
+clearTimeout(timeout);
+}
 }
 
 async function generate(){
