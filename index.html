@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,9 +166,9 @@ function badgeRarity(ep){
 function rollRarity(ep){
  return [...numberTiers].reverse().find(t=>ep>=t[1])?.[0]||"GARBAGE";
 }
-function addBadge(a,n,e,d=""){
+function addBadge(a,n,e,d="",rarityOverride=null){
  if(!a.some(x=>x.name===n)){
-  a.push({name:n,ep:e,rarity:badgeRarity(e),desc:d});
+  a.push({name:n,ep:e,rarity:rarityOverride||badgeRarity(e),desc:d});
  }
 }
 function tone(freq=500,duration=.08){
@@ -232,8 +233,6 @@ function parseLevel(data,id){
   gameVersion:meta.gameVersion||"",
   length:platformer?"PLAT":length,
   platformer,
-  songID:meta.songID??"",
-  timelyType:meta.dailyDate?"Daily":"To be verified",
   raw:data
  };
 }
@@ -273,8 +272,13 @@ function getBadges(L){
  if(L.length===3)addBadge(b,"LONG LEVEL",100,"A long level.");
  if(L.length===4)addBadge(b,"XL LEVEL",100,"An XL level.");
  if(L.platformer)addBadge(b,"PLATFORMER",2000,"A platformer level.");
- if(L.version==="1.0"||Number(L.version)===1)addBadge(b,"1.0s",45000,"A version 1.0 level.");
- if(L.version==="2.2"||Number(L.version)===22)addBadge(b,"2.2 GENERATION",100000000,"A version 2.2 level.");
+
+ if(L.version==="1.0"||Number(L.version)===1){
+  addBadge(b,"1.0s",10000,"A version 1.0 level.","UNCOMMON");
+ }
+ if(L.version==="2.2"||Number(L.version)===22){
+  addBadge(b,"2.2 GENERATION",50,"A version 2.2 level.","COMMON");
+ }
 
  if(Number(id)%2===1)addBadge(b,"ODD ID",100,"The ID is odd.");
  else addBadge(b,"EVEN ID",100,"The ID is even.");
@@ -355,7 +359,8 @@ function getBadges(L){
 
  return b;
 }
- async function animateID(id){
+
+async function animateID(id){
  const el=$("idDisplay"),target=padded(id),digits="0123456789";
  let locked="";
  el.classList.add("rolling");
@@ -451,7 +456,7 @@ async function reveal(badges){
 async function getRandomLevel(){
  for(let i=0;i<25;i++){
   const id=String(Math.floor(Math.random()*MAX_ID)+1);
-  $("levelMeta").textContent="Searching for a random level... "+(i+1)+"/25";
+  $("levelMeta").textContent="Searching for a random level...";
 
   try{
    const controller=new AbortController();
@@ -489,9 +494,7 @@ function renderLevel(L){
   ["Stars",L.stars||"Unrated"],
   ["Objects",L.objects],
   ["Release Version",L.version],
-  ["Length",length],
-  ["Song ID",L.songID],
-  ["Timely Type",L.timelyType]
+  ["Length",length]
  ];
 
  for(const [label,value] of details){
