@@ -216,6 +216,17 @@ function rollRarity(id){
   return "GARBAGE";
 }
 
+function getLengthName(value){
+  if(value===null||value===undefined||value==="")return "";
+  const names={0:"Tiny",1:"Short",2:"Medium",3:"Long",4:"XL"};
+  const numeric=Number(value);
+  if(Number.isInteger(numeric)&&Object.prototype.hasOwnProperty.call(names,numeric)){
+    return names[numeric];
+  }
+  if(typeof value==="string"&&!/^\d+$/.test(value.trim()))return value.trim();
+  return "";
+}
+
 function addBadge(list,name,ep,emoji="🏅",description=""){
   if(!Number.isFinite(ep)||ep<=0)return;
   if(list.some(b=>b.name===name))return;
@@ -256,8 +267,17 @@ function parseLevel(data){
   const objectValue=meta.objectCount??data.objectCount??
                     info.objectCount??null;
   const objects=objectValue===null?null:Number(objectValue);
-  const version=meta.gameVersion??data.gameVersion??null;
-  const minimumVersion=meta.minimumGameVersion??null;
+
+  // gameVersion is the version currently recorded by the API,
+  // not proof of the version in which the level was originally created.
+  const gameVersion=meta.gameVersion??data.gameVersion??null;
+  const minimumVersion=meta.minimumGameVersion??data.minimumGameVersion??null;
+
+  // Only use explicit creation/original-version fields for the
+  // UNDER 1.0s badge. Do not infer this from gameVersion.
+  const createdVersion=meta.createdVersion??meta.originalVersion??
+                       data.createdVersion??data.originalVersion??null;
+
   const songID=meta.songID??data.songID??get("35",null);
   const length=meta.length??data.length??get("15",null);
   const platformer=meta.platformer===true||
@@ -270,7 +290,7 @@ function parseLevel(data){
 
   return {
     id,name,creator,creatorID,stars,demonFlag,autoFlag,
-    objects,version,minimumVersion,songID,length,platformer,
+    objects,gameVersion,minimumVersion,createdVersion,songID,length,platformer,
     rated,featured,epic,legendary,mythic,info,meta,raw,data
   };
 }
@@ -314,7 +334,7 @@ function getBadges(level){
   const creator=String(level.creator||"").toLowerCase();
   const creatorID=String(level.creatorID||"");
   const objects=level.objects;
-  const version=String(level.version??"");
+  const version=String(level.createdVersion??"");
   const difficulty=getDifficulty(level);
 
   // Object-count badges: only the highest qualifying one.
@@ -575,8 +595,17 @@ function renderLevel(level){
   if(level.objects!==null&&Number.isFinite(level.objects)){
     chips.push(fmt(level.objects)+" objects");
   }
-  if(level.version)chips.push("Version "+level.version);
-  if(level.length!==null)chips.push("Length "+level.length);
+
+  if(level.gameVersion!==null&&level.gameVersion!==undefined&&level.gameVersion!==""){
+    chips.push("Last saved in "+level.gameVersion);
+  }
+  if(level.minimumVersion!==null&&level.minimumVersion!==undefined&&level.minimumVersion!==""){
+    chips.push("Minimum version "+level.minimumVersion);
+  }
+
+  const lengthName=getLengthName(level.length);
+  if(lengthName)chips.push("Length: "+lengthName);
+
   if(level.songID)chips.push("Song ID "+level.songID);
   if(level.creatorID)chips.push("Creator ID "+level.creatorID);
 
